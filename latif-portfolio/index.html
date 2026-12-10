@@ -572,6 +572,63 @@
     }
 
     /* ============================================================
+       1B. STATS COUNTERS ROW (dark strip after hero)
+    ============================================================ */
+    .stats-strip {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(163, 230, 53, 0.06) 0%, rgba(19, 24, 16, 0.96) 100%);
+      border-top: 1px solid rgba(163, 230, 53, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: clamp(26px, 3.8vh, 42px) 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .stat-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 14px;
+    }
+
+    .stat-item + .stat-item::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-value {
+      font-family: var(--font-poster);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      color: var(--lime);
+      text-shadow: 0 0 24px rgba(163, 230, 53, 0.3);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--white-soft);
+    }
+
+    /* ============================================================
        2. SERVICES — "What I Can Build For You" (6 dark glass cards)
     ============================================================ */
     .services-section {
@@ -647,7 +704,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .service-icon {
@@ -667,24 +724,15 @@
       background: rgba(163, 230, 53, 0.2);
     }
 
-    .service-price {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(163, 230, 53, 0.1);
-      border: 1px solid rgba(163, 230, 53, 0.26);
+    .service-quote {
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--white-soft);
-      white-space: nowrap;
-    }
-
-    .service-price strong {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--lime);
-      font-weight: 800;
-      font-size: 0.92rem;
+      text-align: right;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .service-card-title {
@@ -760,32 +808,43 @@
 
     .skill-meta {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
     }
 
     .skill-name {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--white);
       letter-spacing: -0.01em;
     }
 
     .skill-pct {
-      font-size: 1rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      font-family: var(--font-poster);
+      font-size: clamp(1.65rem, 2.3vw, 2.15rem);
       font-weight: 800;
+      line-height: 0.9;
       color: var(--lime);
+      text-shadow: 0 0 18px rgba(163, 230, 53, 0.42);
       font-variant-numeric: tabular-nums;
+    }
+
+    .skill-pct-sign {
+      font-size: 0.78em;
+      color: var(--lime-bright);
     }
 
     .skill-track {
       position: relative;
-      height: 11px;
+      height: 12px;
       width: 100%;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.18);
       overflow: hidden;
     }
 
@@ -793,8 +852,10 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #65a30d 0%, #a3e635 65%, #d9f99d 100%);
-      box-shadow: 0 0 14px rgba(163, 230, 53, 0.45);
+      background: linear-gradient(90deg, #4d7c0f 0%, #84cc16 38%, #a3e635 72%, #ecfccb 100%);
+      box-shadow:
+        0 0 18px rgba(163, 230, 53, 0.68),
+        0 0 6px rgba(190, 242, 100, 0.85);
       transition: width 1.15s var(--ease-out);
       transition-delay: calc(var(--skill-i, 0) * 65ms);
     }
@@ -903,7 +964,8 @@
     .pan-viewport {
       position: relative;
       width: 100%;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       padding: 12px 0 18px;
     }
 
@@ -938,14 +1000,21 @@
 
     .pan-track--left {
       animation: panLeft 46s linear infinite;
+      animation-play-state: paused;
     }
 
     .pan-track--right {
       animation: panRight 54s linear infinite;
+      animation-play-state: paused;
     }
 
-    .pan-viewport:hover .pan-track,
-    .pan-viewport:focus-within .pan-track {
+    .work-showcase.is-visible .pan-track--left,
+    .work-showcase.is-visible .pan-track--right {
+      animation-play-state: running;
+    }
+
+    .work-showcase.is-visible .pan-viewport:hover .pan-track,
+    .work-showcase.is-visible .pan-viewport:focus-within .pan-track {
       animation-play-state: paused;
     }
 
@@ -959,10 +1028,42 @@
       to { transform: translateX(0); }
     }
 
+    /* Drop-in wrapper per card so hover transform on .site-card stays unobstructed */
+    .site-card-drop {
+      flex: 0 0 auto;
+      opacity: 0;
+      transform: translateY(-120px);
+      will-change: transform, opacity;
+    }
+
+    .work-showcase.is-visible .site-card-drop {
+      animation: siteCardDrop 0.78s var(--ease-out) forwards;
+      animation-delay: calc(var(--drop-i, 0) * 65ms);
+    }
+
+    @keyframes siteCardDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-120px);
+      }
+      66% {
+        opacity: 1;
+        transform: translateY(10px);
+      }
+      84% {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* Portrait Website Cards */
     .site-card {
       position: relative;
-      flex: 0 0 auto;
+      display: block;
       border-radius: 18px;
       overflow: hidden;
       background: #dfe3c8;
@@ -1133,6 +1234,188 @@
       margin: 0;
       font-size: 0.86rem;
       line-height: 1.45;
+      color: var(--white-muted);
+    }
+
+    /* ============================================================
+       4B. WHY CHOOSE ME (4 points with icons, dark)
+    ============================================================ */
+    .why-section {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(163, 230, 53, 0.08) 0%, rgba(12, 15, 10, 0) 70%),
+        var(--black-soft);
+      padding: clamp(58px, 8vh, 92px) 0;
+      border-top: 1px solid rgba(17, 21, 14, 0.14);
+    }
+
+    .why-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 28px;
+      margin-bottom: clamp(28px, 4vh, 42px);
+    }
+
+    .why-lead {
+      margin: 0;
+      max-width: 40ch;
+      font-size: 0.96rem;
+      color: var(--white-muted);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+
+    .why-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(20px, 2.4vw, 26px);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(22, 30, 18, 0.78) 0%, rgba(12, 16, 10, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.28s ease, transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(163, 230, 53, 0.55);
+      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.9), 0 0 24px -8px rgba(163, 230, 53, 0.22);
+    }
+
+    .why-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.32);
+      color: var(--lime);
+    }
+
+    .why-title {
+      margin: 0 0 5px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .why-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--white-muted);
+    }
+
+    /* ============================================================
+       5B. FAQ MINI SECTION (4 questions, accordion)
+    ============================================================ */
+    .faq-section {
+      position: relative;
+      background: var(--black-soft);
+      padding: clamp(56px, 7.5vh, 88px) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(240px, 380px) 1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .faq-lead {
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+      color: var(--white-muted);
+      max-width: 34ch;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      background: rgba(20, 26, 17, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(163, 230, 53, 0.48);
+      background: rgba(24, 32, 20, 0.92);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .faq-trigger:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: -2px;
+    }
+
+    .faq-plus {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.3);
+      color: var(--lime);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 0.28s var(--ease-out), background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-out);
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 22px 18px;
+      font-size: 0.93rem;
+      line-height: 1.55;
       color: var(--white-muted);
     }
 
@@ -1340,12 +1623,25 @@
        RESPONSIVE BREAKPOINTS
     ============================================================ */
     @media (max-width: 1040px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat-item:nth-child(3)::before {
+        display: none;
+      }
+
       .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .why-grid,
       .process-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1433,8 +1729,18 @@
 
     @media (max-width: 640px) {
       .services-grid,
+      .why-grid,
       .process-steps {
         grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
+      }
+
+      .stat-item + .stat-item::before {
+        display: none;
       }
     }
 
@@ -1471,6 +1777,7 @@
       .poster-anim,
       .service-item,
       .service-card,
+      .site-card-drop,
       .reveal-band {
         opacity: 1 !important;
         transform: none !important;
@@ -1603,6 +1910,32 @@
 
   <main>
     <!-- ============================================================
+         1B. STATS COUNTERS ROW (dark strip after hero)
+    ============================================================ -->
+    <section class="stats-strip" id="stats" aria-label="Quick stats">
+      <div class="section-shell">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-item" data-count="15" data-suffix="+">
+            <span class="stat-value">0+</span>
+            <span class="stat-label">Websites Built</span>
+          </div>
+          <div class="stat-item" data-count="6" data-suffix="">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Services</span>
+          </div>
+          <div class="stat-item" data-count="100" data-suffix="%">
+            <span class="stat-value">0%</span>
+            <span class="stat-label">Responsive</span>
+          </div>
+          <div class="stat-item" data-count="24" data-suffix="h">
+            <span class="stat-value">0h</span>
+            <span class="stat-label">Reply</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          2. SERVICES — "What I Can Build For You"
     ============================================================ -->
     <section class="services-section" id="services" aria-labelledby="servicesHeading">
@@ -1626,7 +1959,7 @@
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$120</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Online Stores</h3>
             <p class="service-card-desc">Complete shops with products, cart and checkout that sell while you sleep.</p>
@@ -1640,7 +1973,7 @@
                   <path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$80</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Business Websites</h3>
             <p class="service-card-desc">Restaurant, salon, clinic or any business — a website that brings customers.</p>
@@ -1653,7 +1986,7 @@
                   <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$90</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Animated Websites</h3>
             <p class="service-card-desc">Motion, scroll effects and life in every section — not a dead page.</p>
@@ -1667,7 +2000,7 @@
                   <path d="M3 9h18"/><path d="M9 21V9"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$90</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Figma to Website</h3>
             <p class="service-card-desc">Your design, pixel-perfect in code, fully responsive.</p>
@@ -1682,7 +2015,7 @@
                   <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$60</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Landing Pages</h3>
             <p class="service-card-desc">One page, one goal — built to turn visitors into messages.</p>
@@ -1698,7 +2031,7 @@
                   <path d="M16 16h5v5"/>
                 </svg>
               </div>
-              <span class="service-price">from <strong>$70</strong></span>
+              <span class="service-quote">Message for price</span>
             </div>
             <h3 class="service-card-title">Website Redesign</h3>
             <p class="service-card-desc">Old website? I rebuild it modern, fast and mobile-first.</p>
@@ -1727,7 +2060,7 @@
             <div class="skill-row" style="--skill-i:0" data-target="95">
               <div class="skill-meta">
                 <span class="skill-name">HTML5</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="HTML5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
                 <div class="skill-fill"></div>
@@ -1737,7 +2070,7 @@
             <div class="skill-row" style="--skill-i:1" data-target="92">
               <div class="skill-meta">
                 <span class="skill-name">CSS3 &amp; Animations</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="CSS3 and Animations" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
                 <div class="skill-fill"></div>
@@ -1747,7 +2080,7 @@
             <div class="skill-row" style="--skill-i:2" data-target="88">
               <div class="skill-meta">
                 <span class="skill-name">JavaScript</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
                 <div class="skill-fill"></div>
@@ -1757,7 +2090,7 @@
             <div class="skill-row" style="--skill-i:3" data-target="94">
               <div class="skill-meta">
                 <span class="skill-name">Responsive Design</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="Responsive Design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94">
                 <div class="skill-fill"></div>
@@ -1767,7 +2100,7 @@
             <div class="skill-row" style="--skill-i:4" data-target="90">
               <div class="skill-meta">
                 <span class="skill-name">Online Store Setup</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="Online Store Setup" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
                 <div class="skill-fill"></div>
@@ -1777,7 +2110,7 @@
             <div class="skill-row" style="--skill-i:5" data-target="90">
               <div class="skill-meta">
                 <span class="skill-name">Figma to Code</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="Figma to Code" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
                 <div class="skill-fill"></div>
@@ -1787,7 +2120,7 @@
             <div class="skill-row" style="--skill-i:6" data-target="85">
               <div class="skill-meta">
                 <span class="skill-name">SEO Basics</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="SEO Basics" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
                 <div class="skill-fill"></div>
@@ -1797,7 +2130,7 @@
             <div class="skill-row" style="--skill-i:7" data-target="87">
               <div class="skill-meta">
                 <span class="skill-name">Speed Optimization</span>
-                <span class="skill-pct">0%</span>
+                <span class="skill-pct"><span class="skill-pct-num">0</span><span class="skill-pct-sign">%</span></span>
               </div>
               <div class="skill-track" role="progressbar" aria-label="Speed Optimization" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87">
                 <div class="skill-fill"></div>
@@ -1840,6 +2173,76 @@
         <!-- Row 2: 7 larger portrait cards panning right -->
         <div class="pan-viewport" aria-label="Website showcase row 2">
           <div class="pan-track pan-track--right" id="row2Track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4B. WHY CHOOSE ME (4 points with icons, dark)
+    ============================================================ -->
+    <section class="why-section" id="why" aria-labelledby="whyHeading">
+      <div class="section-shell">
+        <div class="why-head reveal-band">
+          <div>
+            <span class="section-kicker">Why Choose Me</span>
+            <h2 class="section-heading" id="whyHeading">Built With <span>Zero Risk</span></h2>
+          </div>
+          <p class="why-lead">
+            Straightforward work, clear previews, and websites engineered to perform on every screen.
+          </p>
+        </div>
+
+        <div class="why-grid reveal-band">
+          <article class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="why-title">Demo First, Pay Later</h3>
+              <p class="why-desc">Test a live working preview of your site before you pay a cent.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                <path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="why-title">Mobile-First Design</h3>
+              <p class="why-desc">Crafted for phones first so every tap, menu, and button feels effortless.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="why-title">Fast Loading</h3>
+              <p class="why-desc">Clean, lightweight code without bloated builders so pages open instantly.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="why-title">Support After Launch</h3>
+              <p class="why-desc">Need quick edits or guidance after going live? I stay reachable.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1891,6 +2294,95 @@
             <p class="step-desc">Final speed check, SEO basics, and launched live on your domain.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5B. FAQ MINI SECTION (4 questions, accordion)
+    ============================================================ -->
+    <section class="faq-section" id="faq" aria-labelledby="faqHeading">
+      <div class="section-shell">
+        <div class="faq-layout">
+          <div class="reveal-band">
+            <span class="section-kicker">FAQ</span>
+            <h2 class="section-heading" id="faqHeading">Quick <span>Answers</span></h2>
+            <p class="faq-lead">Everything you need to know before sending your first message.</p>
+          </div>
+
+          <div class="faq-list reveal-band" id="faqList">
+            <div class="faq-item is-open">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faqPanel1"
+                id="faqBtn1"
+              >
+                <span>How long does a website take?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faqPanel1" role="region" aria-labelledby="faqBtn1">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">Most websites take 3&ndash;7 days from kickoff to launch, depending on pages and features.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faqPanel2"
+                id="faqBtn2"
+              >
+                <span>Do you show a demo first?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faqPanel2" role="region" aria-labelledby="faqBtn2">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">Yes &mdash; I build a live working demo link first so you can review and test it before paying.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faqPanel3"
+                id="faqBtn3"
+              >
+                <span>Will my website work on mobile?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faqPanel3" role="region" aria-labelledby="faqBtn3">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">Yes. Every website is built mobile-first so it looks sharp and works smoothly on phones, tablets, and desktops.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faqPanel4"
+                id="faqBtn4"
+              >
+                <span>How do I start?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faqPanel4" role="region" aria-labelledby="faqBtn4">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">Message me with your business name, what you need, and any style references &mdash; I reply within 24 hours to kick off your demo.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2011,7 +2503,11 @@
       const row1Track = document.getElementById("row1Track");
       const row2Track = document.getElementById("row2Track");
 
-      const createCard = (site, index, sizeClass, isDuplicate) => {
+      const createCard = (site, index, sizeClass, isDuplicate, dropIndex) => {
+        const dropWrap = document.createElement("div");
+        dropWrap.className = "site-card-drop";
+        dropWrap.style.setProperty("--drop-i", String(dropIndex));
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "site-card " + sizeClass;
@@ -2019,6 +2515,7 @@
         if (isDuplicate) {
           btn.tabIndex = -1;
           btn.setAttribute("aria-hidden", "true");
+          dropWrap.setAttribute("aria-hidden", "true");
         } else {
           btn.setAttribute("aria-label", "Inspect " + site.name + " website");
         }
@@ -2035,7 +2532,8 @@
 
         btn.appendChild(img);
         btn.appendChild(label);
-        return btn;
+        dropWrap.appendChild(btn);
+        return dropWrap;
       };
 
       const populateRow = (trackEl, rowNumber, sizeClass) => {
@@ -2045,8 +2543,8 @@
 
         const copies = reducedMotion ? [false] : [false, true];
         copies.forEach((isDup) => {
-          rowSites.forEach(({ site, index }) => {
-            trackEl.appendChild(createCard(site, index, sizeClass, isDup));
+          rowSites.forEach(({ site, index }, posInRow) => {
+            trackEl.appendChild(createCard(site, index, sizeClass, isDup, posInRow));
           });
         });
       };
@@ -2111,7 +2609,42 @@
         if (e.key === "ArrowRight") renderModal(activeIndex + 1);
       });
 
-      /* 4. Skills card animated bars + count-up on viewport entry */
+      /* 4. Stats counters count-up on scroll */
+      const statsGrid = document.getElementById("statsGrid");
+      const statItems = Array.from(document.querySelectorAll(".stat-item"));
+      let statsAnimated = false;
+
+      const animateStats = (immediate) => {
+        if (statsAnimated) return;
+        statsAnimated = true;
+
+        statItems.forEach((item) => {
+          const target = Number(item.dataset.count || 0);
+          const suffix = item.dataset.suffix || "";
+          const valueEl = item.querySelector(".stat-value");
+
+          if (immediate) {
+            valueEl.textContent = target + suffix;
+            return;
+          }
+
+          const duration = 950;
+          const start = performance.now();
+          const tick = (now) => {
+            const elapsed = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - elapsed, 3);
+            valueEl.textContent = Math.round(eased * target) + suffix;
+            if (elapsed < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              valueEl.textContent = target + suffix;
+            }
+          };
+          requestAnimationFrame(tick);
+        });
+      };
+
+      /* 5. Skills card animated bars + count-up on viewport entry (reliable + 600ms fallback) */
       const skillsCard = document.getElementById("skillsCard");
       const skillRows = Array.from(document.querySelectorAll(".skill-row"));
       let skillsAnimated = false;
@@ -2123,55 +2656,111 @@
         skillRows.forEach((row) => {
           const target = Number(row.dataset.target || 0);
           const fillEl = row.querySelector(".skill-fill");
-          const pctEl = row.querySelector(".skill-pct");
+          const numEl = row.querySelector(".skill-pct-num");
 
           if (immediate) {
             fillEl.style.width = target + "%";
-            pctEl.textContent = target + "%";
+            numEl.textContent = String(target);
             return;
           }
 
           requestAnimationFrame(() => {
-            fillEl.style.width = target + "%";
+            requestAnimationFrame(() => {
+              fillEl.style.width = target + "%";
+            });
           });
 
-          const duration = 1100;
+          const duration = 1150;
           const start = performance.now();
           const tick = (now) => {
             const elapsed = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - elapsed, 3);
-            pctEl.textContent = Math.round(eased * target) + "%";
+            numEl.textContent = String(Math.round(eased * target));
             if (elapsed < 1) {
               requestAnimationFrame(tick);
             } else {
-              pctEl.textContent = target + "%";
+              numEl.textContent = String(target);
             }
           };
           requestAnimationFrame(tick);
         });
       };
 
-      /* 5. IntersectionObserver for reveals, staggered services grid, and skills card */
-      const revealEls = document.querySelectorAll(".reveal-band, #servicesGrid");
+      /* 6. FAQ Accordion */
+      const faqList = document.getElementById("faqList");
+      if (faqList) {
+        faqList.addEventListener("click", (e) => {
+          const trigger = e.target.closest(".faq-trigger");
+          if (!trigger) return;
+          const item = trigger.closest(".faq-item");
+          const willOpen = !item.classList.contains("is-open");
+
+          faqList.querySelectorAll(".faq-item").forEach((other) => {
+            other.classList.remove("is-open");
+            const btn = other.querySelector(".faq-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+
+          if (willOpen) {
+            item.classList.add("is-open");
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      /* 7. IntersectionObserver for reveals, stats, services grid, skills card, and dropping showcase cards */
+      const workSection = document.getElementById("work");
+      const revealEls = document.querySelectorAll(".reveal-band, #servicesGrid, #statsGrid, #work");
+
+      const isInViewport = (el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
+      };
+
+      const activateTarget = (el) => {
+        el.classList.add("is-visible");
+        if (el === skillsCard) animateSkills(false);
+        if (el === statsGrid) animateStats(false);
+      };
 
       if (reducedMotion || !("IntersectionObserver" in window)) {
         revealEls.forEach((el) => el.classList.add("is-visible"));
+        animateStats(true);
         animateSkills(true);
       } else {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-visible");
-              if (entry.target === skillsCard) {
-                animateSkills(false);
-              }
+              activateTarget(entry.target);
               io.unobserve(entry.target);
             });
           },
-          { threshold: 0.16 }
+          { threshold: 0.08 }
         );
-        revealEls.forEach((el) => io.observe(el));
+
+        revealEls.forEach((el) => {
+          if (isInViewport(el)) {
+            activateTarget(el);
+          } else {
+            io.observe(el);
+          }
+        });
+
+        /* Fallback: guarantee skills bars & stats fill even if observer misses */
+        setTimeout(() => {
+          if (!skillsAnimated) {
+            skillsCard.classList.add("is-visible");
+            animateSkills(false);
+          }
+          if (!statsAnimated && isInViewport(statsGrid)) {
+            statsGrid.classList.add("is-visible");
+            animateStats(false);
+          }
+          if (workSection && !workSection.classList.contains("is-visible") && isInViewport(workSection)) {
+            workSection.classList.add("is-visible");
+          }
+        }, 600);
       }
     })();
   </script>
