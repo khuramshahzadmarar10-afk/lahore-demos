@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Little Owl Cafe — Wavertree, Liverpool</title>
+<meta name="description" content="The Little Owl Cafe in Wavertree, Liverpool. Breakfast, brunch, coffee and homemade cakes. Rated 4.9 from 327 Google reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#7d8c6f;--sage-d:#5c6b52;--sage-l:#e6eadf;--cream:#f7f2e7;--cream2:#fffaf0;--terra:#c96f4a;--terra-d:#a85635;--ink:#2f3529;--muted:#6b7263;--line:#e3dbc8;--r:28px;--shadow:0 24px 60px rgba(63,74,53,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.eyebrow{font-family:Quicksand,sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;color:var(--terra);display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--terra);border-radius:99px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:900;font-size:.95rem;transition:.25s;border:2px solid transparent}
+.btn:hover{transform:translateY(-3px) rotate(-.5deg)}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 14px 30px rgba(201,111,74,.35)}.btn-terra:hover{background:var(--terra-d)}
+.btn-ghost{background:rgba(255,250,240,.92);border-color:rgba(255,255,255,.7);color:var(--ink)}
+.btn-sage{background:var(--sage);color:#fff}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(247,242,231,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}.owl-badge{width:52px;height:52px;border-radius:50%;background:var(--sage);display:grid;place-items:center;flex:none;box-shadow:0 10px 24px rgba(125,140,111,.4);transition:.3s}.logo:hover .owl-badge{transform:rotate(-6deg) scale(1.06)}
+.logo b{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.35rem;line-height:1;display:block}.logo span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.links{display:flex;gap:30px;font-weight:800;font-size:.93rem}.links a{position:relative;padding:6px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--terra);border-radius:99px;transition:.25s}.links a:hover:after{width:100%}
+.nav-cta{padding:11px 20px;background:var(--ink);color:var(--cream);border-radius:999px;font-weight:900;font-size:.9rem;white-space:nowrap}.nav-cta:hover{background:var(--terra)}
+/* HERO */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}.hero-bg img{filter:saturate(1.05)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(38,45,32,.18),rgba(38,45,32,.08) 38%,rgba(38,45,32,.78) 88%)}
+.hero-in{padding:120px 0 72px;max-width:780px}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,250,240,.95);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:900;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.18);margin-bottom:22px}
+.pill .stars{color:#e9a23b;letter-spacing:2px}
+.hero h1{font-size:clamp(3rem,7.2vw,5.6rem);text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero h1 em{color:#f3c9a8}
+.hero p{font-size:clamp(1.05rem,2vw,1.25rem);max-width:600px;margin:22px 0 30px;color:#f4efe2;font-weight:600}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:22px;font-size:.9rem;font-weight:800;opacity:.92;display:flex;gap:10px;align-items:center}
+/* scallop */
+.scallop{height:26px;background:radial-gradient(circle at 13px -4px,transparent 15px,var(--cream) 16px);background-size:26px 26px;margin-top:-25px;position:relative;z-index:2}
+.scallop.sage{background:radial-gradient(circle at 13px -4px,transparent 15px,var(--sage-l) 16px);background-size:26px 26px}
+.scallop.cream2{background:radial-gradient(circle at 13px -4px,transparent 15px,var(--cream2) 16px);background-size:26px 26px}
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:48px}.sec-head.center{margin-inline:auto;text-align:center}.sec-head.center .eyebrow{justify-content:center}.sec-head.center .eyebrow:after{content:"";width:34px;height:2px;background:var(--terra);border-radius:99px}
+.sec-head h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:14px 0 14px}.sec-head p{color:var(--muted);font-size:1.05rem;font-weight:600}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--cream2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.35s;box-shadow:0 8px 28px rgba(63,74,53,.07)}
+.card:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:var(--shadow)}
+.card:nth-child(even):hover{transform:translateY(-10px) rotate(.6deg)}
+.card-img{aspect-ratio:4/3;overflow:hidden;position:relative}.card-img img{transition:.6s}.card:hover .card-img img{transform:scale(1.08)}
+.tag{position:absolute;top:14px;left:14px;background:var(--cream2);padding:6px 12px;border-radius:999px;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-d)}
+.card-body{padding:24px 24px 28px}.card h3{font-size:1.55rem;margin-bottom:9px}.card p{color:var(--muted);font-size:.96rem;font-weight:600}
+.card ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-weight:800;font-size:.9rem}.card li{display:flex;gap:9px;align-items:center}.card li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--terra);flex:none}
+/* story */
+.story{background:var(--sage-l)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.story-media{position:relative}
+.story-media .main{border-radius:36px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.story-media .float{position:absolute;right:-18px;bottom:36px;width:46%;aspect-ratio:1;border-radius:28px;overflow:hidden;border:8px solid var(--sage-l);box-shadow:var(--shadow);transform:rotate(3deg)}
+.badge-rot{position:absolute;top:-22px;left:-14px;width:112px;height:112px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;font-size:.78rem;line-height:1.25;padding:14px;transform:rotate(-9deg);box-shadow:0 16px 34px rgba(201,111,74,.4)}
+.story-copy h2{font-size:clamp(2.3rem,4.5vw,3.5rem);margin:14px 0 18px}.story-copy p{color:#4c5545;font-weight:600;margin-bottom:16px;font-size:1.03rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.stat{background:var(--cream2);border-radius:20px;padding:18px 14px;text-align:center;border:1px solid #d8ddca}.stat b{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.7rem;display:block;color:var(--sage-d)}.stat span{font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.quote{background:var(--cream2);border-left:5px solid var(--terra);border-radius:0 20px 20px 0;padding:20px 22px;font-family:"DM Serif Display",serif;font-size:1.22rem;line-height:1.45}
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.g{border-radius:24px;overflow:hidden;position:relative}.g img{transition:.6s}.g:hover img{transform:scale(1.07)}
+.g figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,250,240,.94);padding:7px 13px;border-radius:999px;font-weight:900;font-size:.82rem}
+.g.tall{grid-row:span 2}.g.wide{grid-column:span 2}
+/* visit */
+.visit{background:var(--sage);color:#fff;position:relative;overflow:hidden}
+.visit .eyebrow{color:#f3c9a8}.visit .eyebrow:before{background:#f3c9a8}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.visit h2{font-size:clamp(2.4rem,4.5vw,3.6rem);margin:14px 0 16px}.visit p{color:#e8ecdf;font-weight:600;max-width:520px}
+.visit-cards{display:grid;gap:14px;margin-top:32px}
+.vcard{display:flex;gap:16px;align-items:flex-start;background:rgba(255,250,240,.12);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px 22px;backdrop-filter:blur(4px);transition:.25s}.vcard:hover{background:rgba(255,250,240,.2);transform:translateX(6px)}
+.vicon{width:46px;height:46px;flex:none;border-radius:50%;background:var(--cream2);display:grid;place-items:center;font-size:1.25rem}
+.vcard b{display:block;font-size:1.02rem}.vcard span{color:#e0e6d4;font-size:.94rem;font-weight:600}
+.visit-media{border-radius:36px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+.owl-watermark{position:absolute;right:-40px;top:-30px;width:340px;opacity:.14;pointer-events:none}
+/* footer */
+footer{background:#2f3529;color:#dfe3d3;padding:70px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:42px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot h3{color:#fff;font-size:1.9rem;margin-bottom:10px}.foot p{max-width:360px;font-weight:600;color:#b9c0ab}
+.foot-links{display:flex;gap:56px;flex-wrap:wrap}.foot-links h4{font-family:Quicksand,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;color:#f3c9a8;margin-bottom:14px}
+.foot-links a{display:block;padding:5px 0;font-weight:700}.foot-links a:hover{color:#fff}
+.foot-base{padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem;color:#9aa48c;font-weight:700}
+/* whatsapp */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 16px 38px rgba(37,211,102,.45);transition:.25s}
+.wa:hover{transform:scale(1.1) rotate(6deg)}.wa svg{width:32px;height:32px;fill:#fff}
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.split,.visit-grid{grid-template-columns:1fr;gap:44px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 32px)}section{padding:68px 0}
+ .logo b{font-size:1.12rem}.nav-cta{display:none}
+ .hero{min-height:82svh}.hero-in{padding:90px 0 56px}.hero h1{font-size:2.75rem}
+ .cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:9px}.stat b{font-size:1.35rem}
+ .gallery-grid{grid-auto-rows:165px;gap:11px}.g.wide{grid-column:span 2}
+ .story-media .float{right:8px}.badge-rot{width:96px;height:96px;left:8px}
+ .btn{width:100%;justify-content:center}.hero-btns{flex-direction:column}
+ .foot{flex-direction:column}.wa{right:16px;bottom:16px;width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="The Little Owl Cafe home">
+   <span class="owl-badge" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="34" rx="20" ry="24" fill="#f7f2e7"/><circle cx="24" cy="27" r="8" fill="#fff"/><circle cx="40" cy="27" r="8" fill="#fff"/><circle cx="24" cy="27" r="3.6" fill="#2f3529"/><circle cx="40" cy="27" r="3.6" fill="#2f3529"/><path d="M28 36h8l-4 6z" fill="#c96f4a"/><path d="M16 14l6 6M48 14l-6 6" stroke="#f7f2e7" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="48" rx="10" ry="7" fill="#e6eadf"/></svg>
+   </span>
+   <span><b>The Little Owl Cafe</b><span>Wavertree · Liverpool</span></span>
+  </a>
+  <nav class="links" aria-label="Main">
+   <a href="#favourites">Favourites</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a>
+  </nav>
+  <a class="nav-cta" href="#visit">Find Us ↓</a>
+ </div>
+</header>
+
+<main id="top">
+ <!-- HERO -->
+ <section class="hero" style="padding:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1600&auto=format&fit=crop" alt="A warm, welcoming café interior with wooden tables"></div>
+  <div class="wrap hero-in">
+   <div class="pill"><span class="stars">★★★★★</span> 4.9 · 327 Google reviews</div>
+   <h1>Wavertree&rsquo;s little café with a <em>big heart</em></h1>
+   <p>Slow mornings, proper coffee and homemade cakes — a cosy corner of Liverpool for breakfast, brunch and everything in between.</p>
+   <div class="hero-btns">
+    <a class="btn btn-terra" href="#favourites">Explore our favourites</a>
+    <a class="btn btn-ghost" href="#visit">Visit us in Wavertree</a>
+   </div>
+   <div class="hero-note">🦉 &nbsp;Breakfast · Brunch · Coffee · Homemade Cakes</div>
+  </div>
+ </section>
+ <div class="scallop" aria-hidden="true"></div>
+
+ <!-- FAVOURITES -->
+ <section id="favourites">
+  <div class="wrap">
+   <div class="sec-head center reveal">
+    <div class="eyebrow">All-Day Favourites</div>
+    <h2>Made fresh, served with a smile</h2>
+    <p>From the first coffee of the day to an afternoon slice of cake, here&rsquo;s what our little kitchen does best.</p>
+   </div>
+   <div class="cards">
+    <article class="card reveal">
+     <div class="card-img"><img loading="lazy" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=1600&auto=format&fit=crop" alt="A generous cooked breakfast plate"><span class="tag">Start the day</span></div>
+     <div class="card-body"><h3>Breakfasts</h3><p>Hearty, honest breakfasts to set you up for the day — cooked fresh to order, just the way you like them.</p>
+      <ul><li>Cooked breakfasts</li><li>Eggs your way</li><li>Toast &amp; morning classics</li></ul></div>
+    </article>
+    <article class="card reveal">
+     <div class="card-img"><img loading="lazy" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=1600&auto=format&fit=crop" alt="Brunch eggs on toast with fresh toppings"><span class="tag">Late &amp; lazy</span></div>
+     <div class="card-body"><h3>Brunch Plates</h3><p>Unhurried plates for slow weekends and midweek treats — colourful, comforting and made to linger over.</p>
+      <ul><li>Eggs &amp; brunch favourites</li><li>Pancakes &amp; sweet plates</li><li>Light lunches</li></ul></div>
+    </article>
+    <article class="card reveal">
+     <div class="card-img"><img loading="lazy" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop" alt="A flat white coffee with latte art"><span class="tag">Poured with care</span></div>
+     <div class="card-body"><h3>Coffee &amp; Tea</h3><p>Proper coffee, frothy cappuccinos and a good pot of tea — the heart of every visit to the Little Owl.</p>
+      <ul><li>Espresso &amp; flat whites</li><li>Lattes &amp; cappuccinos</li><li>Teas &amp; hot chocolate</li></ul></div>
+    </article>
+    <article class="card reveal">
+     <div class="card-img"><img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=1600&auto=format&fit=crop" alt="A homemade celebration cake with berries"><span class="tag">Baked in-house</span></div>
+     <div class="card-body"><h3>Homemade Cakes</h3><p>Fresh bakes from our own oven, changing with the seasons — always worth saving a little room for.</p>
+      <ul><li>Daily cake counter</li><li>Scones &amp; traybakes</li><li>Sweet treats to take home</li></ul></div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <div class="scallop sage" aria-hidden="true" style="margin-top:-26px;transform:scaleY(-1)"></div>
+ <!-- STORY -->
+ <section id="story" class="story">
+  <div class="wrap split">
+   <div class="story-media reveal">
+    <div class="badge-rot">4.9 ★<br>327 Google<br>reviews</div>
+    <div class="main"><img loading="lazy" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=1600&auto=format&fit=crop" alt="Cosy café tables by the window"></div>
+    <div class="float"><img loading="lazy" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=1600&auto=format&fit=crop" alt="A stack of pancakes with berries"></div>
+   </div>
+   <div class="story-copy reveal">
+    <div class="eyebrow">Our Story</div>
+    <h2>A little café, loved by its neighbourhood</h2>
+    <p>Tucked into Wavertree, The Little Owl Cafe is the kind of place where the coffee is always on, the cakes are homemade, and everybody is greeted like a regular — even on their first visit.</p>
+    <p>Our menu has lived on delivery apps until now. This is its proper home: a place to see what we serve, plan your visit, and follow along with the bakes, brews and little moments that make the café what it is.</p>
+    <div class="stats">
+     <div class="stat"><b>4.9★</b><span>Google rating</span></div>
+     <div class="stat"><b>327</b><span>Reviews</span></div>
+     <div class="stat"><b>Wavertree</b><span>Liverpool</span></div>
+    </div>
+    <div class="quote">&ldquo;Wavertree&rsquo;s little café with a big heart — come for breakfast, stay for cake.&rdquo;</div>
+    <p style="margin-top:26px"><a class="btn btn-sage" href="https://www.instagram.com/thelittleowlcafeliverpool" target="_blank" rel="noopener">Follow @thelittleowlcafeliverpool</a></p>
+   </div>
+  </div>
+ </section>
+ <div class="scallop" aria-hidden="true"></div>
+
+ <!-- GALLERY -->
+ <section id="gallery">
+  <div class="wrap">
+   <div class="sec-head reveal">
+    <div class="eyebrow">Gallery</div>
+    <h2>Little moments, freshly baked</h2>
+    <p>A peek inside the café — follow us on Instagram for the latest from the counter.</p>
+   </div>
+   <div class="gallery-grid">
+    <figure class="g tall reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1600&auto=format&fit=crop" alt="Inside the café"><figcaption>The café</figcaption></figure>
+    <figure class="g reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop" alt="Latte art coffee"><figcaption>Coffee o&rsquo;clock</figcaption></figure>
+    <figure class="g reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=1600&auto=format&fit=crop" alt="Pancakes with berries"><figcaption>Pancake mornings</figcaption></figure>
+    <figure class="g tall reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=1600&auto=format&fit=crop" alt="Homemade cake"><figcaption>Homemade cakes</figcaption></figure>
+    <figure class="g reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=1600&auto=format&fit=crop" alt="A pot of tea being poured"><figcaption>Tea time</figcaption></figure>
+    <figure class="g reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=1600&auto=format&fit=crop" alt="Cooked breakfast"><figcaption>Breakfast, done properly</figcaption></figure>
+    <figure class="g wide reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=1600&auto=format&fit=crop" alt="Brunch plate with eggs"><figcaption>Brunch plates</figcaption></figure>
+    <figure class="g reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=1600&auto=format&fit=crop" alt="Window seat in the café"><figcaption>Your window seat</figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <!-- VISIT -->
+ <section id="visit" class="visit">
+  <svg class="owl-watermark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="34" rx="20" ry="24" fill="#fff"/><circle cx="24" cy="27" r="8" fill="#7d8c6f"/><circle cx="40" cy="27" r="8" fill="#7d8c6f"/><circle cx="24" cy="27" r="3.6" fill="#fff"/><circle cx="40" cy="27" r="3.6" fill="#fff"/><path d="M28 36h8l-4 6z" fill="#fff"/></svg>
+  <div class="wrap visit-grid">
+   <div class="reveal">
+    <div class="eyebrow">Visit Us</div>
+    <h2>Come and say hello in Wavertree</h2>
+    <p>Pop in for breakfast, meet a friend for coffee, or pick up something sweet to take home. We&rsquo;d love to see you.</p>
+    <div class="visit-cards">
+     <div class="vcard"><span class="vicon">📍</span><div><b>Wavertree, Liverpool</b><span>Find us in the heart of the neighbourhood — search &ldquo;The Little Owl Cafe&rdquo; on Google Maps for directions.</span></div></div>
+     <div class="vcard"><span class="vicon">⭐</span><div><b>Rated 4.9 from 327 reviews</b><span>Thank you to every customer who has left us a kind word on Google.</span></div></div>
+     <div class="vcard"><span class="vicon">📸</span><div><b>@thelittleowlcafeliverpool</b><span>Daily bakes, specials and café life — follow along on Instagram.</span></div></div>
+     <div class="vcard"><span class="vicon">🦉</span><div><b>Breakfast · Brunch · Coffee · Cakes</b><span>Our full menu is also available on the usual delivery apps for cosy days at home.</span></div></div>
+    </div>
+    <p style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+     <a class="btn btn-terra" href="https://www.google.com/maps/search/The+Little+Owl+Cafe+Wavertree+Liverpool" target="_blank" rel="noopener">Get directions</a>
+     <a class="btn btn-ghost" href="https://www.instagram.com/thelittleowlcafeliverpool" target="_blank" rel="noopener">Instagram</a>
+    </p>
+   </div>
+   <div class="visit-media reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=1600&auto=format&fit=crop" alt="Pouring a fresh pot of tea"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <h3>The Little Owl Cafe</h3>
+    <p>Wavertree&rsquo;s little café with a big heart — breakfast, brunch, coffee and homemade cakes in Liverpool.</p>
+   </div>
+   <div class="foot-links">
+    <div><h4>Explore</h4><a href="#favourites">Favourites</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a></div>
+    <div><h4>Follow</h4><a href="https://www.instagram.com/thelittleowlcafeliverpool" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps/search/The+Little+Owl+Cafe+Wavertree+Liverpool" target="_blank" rel="noopener">Google Maps</a></div>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>© The Little Owl Cafe · Wavertree, Liverpool</span>
+   <span>Concept demo — made for The Little Owl Cafe</span>
+  </div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/923076527061" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.7-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.8-.1l2.3 1.1c.4.2.6.3.7.5 0 .1 0 .7-.2 1.4z"/></svg>
+</a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*90);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
