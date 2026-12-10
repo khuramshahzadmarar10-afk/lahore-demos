@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ego Hair Studio — Hair, considered. | Leeds City Centre</title>
+<meta name="description" content="Ego Hair Studio, 1 York Street, Leeds city centre. Cut & finish, colour & balayage, styling and treatments. 5.0★ from 400 Fresha reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf8f5;--paper:#fff;--ink:#1a1a1a;--muted:#6f6a66;--rose:#c9a0a0;--rose-d:#a97f7f;--line:#e7dfd8;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',Montserrat,system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+.label{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-d);font-weight:500;display:flex;align-items:center;gap:14px}
+.label::before{content:"";width:36px;height:1px;background:var(--rose)}
+.label.center{justify-content:center}.label.center::after{content:"";width:36px;height:1px;background:var(--rose)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02}
+h2{font-size:clamp(2.6rem,5.4vw,4.4rem);letter-spacing:-.01em}h2 em,h1 em{font-style:italic;color:var(--rose-d);font-weight:500}
+.lead{color:var(--muted);font-size:1.06rem;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;border:1px solid var(--ink);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;transition:.45s;background:var(--ink);color:#fff}
+.btn:hover{background:var(--rose-d);border-color:var(--rose-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.scrolled{background:rgba(250,248,245,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;transition:.4s}
+header.scrolled .nav{padding:14px 0}
+.logo{line-height:1}.logo b{font-family:var(--serif);font-size:1.9rem;font-weight:600;letter-spacing:.22em}
+.logo span{display:block;font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.links{display:flex;gap:38px;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400}
+.links a{position:relative;padding:6px 0}.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--rose-d);transition:.35s}.links a:hover::after{width:100%}
+.nav-cta{padding:12px 24px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}.burger i{display:block;width:26px;height:1px;background:var(--ink);margin:7px 0;transition:.3s}
+/* hero */
+.hero{padding:150px 0 0}
+.hero-top{text-align:center;padding:20px 0 54px}
+.hero-top .label{justify-content:center}.hero-top .label::after{content:"";width:36px;height:1px;background:var(--rose)}
+.hero h1{font-size:clamp(4rem,10.5vw,9rem);letter-spacing:-.02em;margin:22px 0 10px}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--muted)}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.badges{display:flex;gap:0;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.badge{padding:6px 28px;text-align:center}.badge+.badge{border-left:1px solid var(--line)}
+.badge b{font-family:var(--serif);font-size:1.7rem;font-weight:600}.badge b i{color:var(--rose-d);font-style:normal;font-size:1.1rem;vertical-align:2px}
+.badge span{display:block;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.hero-img{height:min(76vh,720px);min-height:440px;overflow:hidden;position:relative}
+.hero-img img{transform:scale(1.02);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}.hero-img:hover img{transform:scale(1.07)}
+.hero-cap{position:absolute;left:28px;bottom:24px;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);padding:16px 22px;display:flex;gap:18px;align-items:center}
+.hero-cap b{font-family:var(--serif);font-size:1.35rem;font-style:italic;font-weight:500}
+.hero-cap span{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;white-space:nowrap;margin-top:0}
+.marquee div{display:inline-block;animation:scroll 34s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:#9a8f88}
+.marquee span{margin:0 26px}.marquee i{color:var(--rose);font-style:normal;font-size:.8rem;vertical-align:3px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:118px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:58px;flex-wrap:wrap}
+.sec-head h2{margin-top:18px}
+/* services */
+.services{background:var(--paper)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--ivory);border:1px solid var(--line);transition:.5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(26,26,26,.09);border-color:#dccbcb}
+.card .ph{height:330px;overflow:hidden}.card img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.09)}
+.card .bd{padding:30px 28px 34px}
+.card .no{font-family:var(--serif);font-style:italic;color:var(--rose-d);font-size:1.1rem}
+.card h3{font-size:1.85rem;margin:8px 0 12px}.card p{color:var(--muted);font-size:.95rem}
+.card a{display:inline-block;margin-top:20px;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--rose);padding-bottom:5px}
+.card a:hover{color:var(--rose-d)}
+.note{text-align:center;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.25rem;margin-top:48px}
+/* studio */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.split .ph{height:640px;overflow:hidden;position:relative}
+.split .ph img{transition:transform 1.6s}.split .ph:hover img{transform:scale(1.06)}
+.split .ph::after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.65);pointer-events:none}
+.split h2{margin:18px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:42px 0;border-block:1px solid var(--line)}
+.stat{padding:24px 18px;text-align:center}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:var(--serif);font-size:2.2rem;font-weight:600;display:block;line-height:1}
+.stat span{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ticks{list-style:none;margin:0 0 36px}.ticks li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
+.ticks li::before{content:"—";color:var(--rose-d)}
+/* gallery */
+.gallery{background:var(--ink);color:#f5f0ea}
+.gallery .lead{color:#b8b0a8}.gallery .label{color:var(--rose)}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:14px}
+.g-grid figure{overflow:hidden;position:relative;cursor:pointer}
+.g-grid figure:nth-child(1){grid-row:span 2}.g-grid figure:nth-child(4){grid-row:span 2}
+.g-grid img{transition:transform 1.4s,filter .6s}.g-grid figure:hover img{transform:scale(1.09)}
+.g-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62));font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.45s}
+.g-grid figure:hover figcaption{opacity:1;transform:none}
+/* visit / book */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.visit-ph{min-height:560px;overflow:hidden;position:relative}.visit-ph img{transition:transform 1.6s}.visit-ph:hover img{transform:scale(1.06)}
+.visit-card{background:var(--paper);border:1px solid var(--line);padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
+.visit-card h2{margin:16px 0 18px}
+.rows{margin:30px 0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:24px;padding:17px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.row span{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);padding-top:5px;white-space:nowrap}
+.row b{font-weight:400;text-align:right}.row a{border-bottom:1px solid var(--rose)}
+.visit-card .btn{align-self:flex-start}
+/* cta band */
+.cta{position:relative;padding:130px 0;color:#fff;text-align:center;overflow:hidden}
+.cta .bg{position:absolute;inset:0}.cta .bg img{transform:scale(1.05)}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,16,15,.58),rgba(20,16,15,.58))}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(3rem,7vw,5.6rem);margin:18px 0 16px}.cta h2 em{color:#e8caca}
+.cta p{color:#e9e2db;max-width:520px;margin:0 auto 36px}
+.cta .label{justify-content:center;color:#e8caca}.cta .label::after{content:"";width:36px;height:1px;background:var(--rose)}
+/* footer */
+footer{background:var(--ink);color:#cfc8c0;padding:76px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;padding-bottom:52px;border-bottom:1px solid #333}
+.foot .logo b{color:#fff}.foot .logo span{color:#9a938b}
+.foot p{max-width:320px;margin-top:18px;font-size:.95rem;color:#a79f96}
+.foot h4{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:20px}
+.foot li{list-style:none;margin-bottom:11px}.foot a:hover{color:var(--rose)}
+.foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:.8rem;color:#8d867e}
+/* whatsapp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.24);transition:.35s}
+.wa:hover{transform:translateY(-4px) scale(1.05)}.wa svg{width:29px;height:29px;fill:#fff}
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(15,13,12,.94);z-index:80;display:none;place-items:center;padding:28px}
+.lb.open{display:grid}.lb img{max-width:min(920px,94vw);max-height:86vh;width:auto;height:auto;object-fit:contain}
+.lb button{position:absolute;top:22px;right:26px;background:none;border:1px solid #666;color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+@media(max-width:1020px){.grid4{grid-template-columns:1fr 1fr}.split{gap:44px}.g-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .links{position:fixed;inset:0;background:var(--ivory);flex-direction:column;align-items:center;justify-content:center;gap:30px;font-size:.85rem;opacity:0;pointer-events:none;transition:.4s}
+ .links.open{opacity:1;pointer-events:auto}.burger{display:block;position:relative;z-index:60}.nav-cta{display:none}
+ .hero{padding-top:118px}.hero h1{font-size:4.3rem}.hero-img{min-height:380px;height:58vh}
+ .hero-cap{left:14px;right:14px;bottom:14px;justify-content:space-between}
+ .badge{padding:6px 16px}section{padding:78px 0}
+ .grid4,.split,.visit-grid{grid-template-columns:1fr}.split .ph{height:440px}
+ .g-grid{grid-auto-rows:200px}.visit-ph{min-height:360px}.visit-card{padding:40px 28px}
+ .stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:18px 6px}.stat b{font-size:1.55rem}
+ .row{flex-direction:column;gap:2px}.row b{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="header"><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Ego Hair Studio home"><b>EGO</b><span>Hair Studio · Leeds</span></a>
+  <nav class="links" id="menu">
+    <a href="#services">Services</a><a href="#studio">The Studio</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+    <a href="https://www.instagram.com/ego_leeds" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <a class="btn nav-cta" href="#book">Book Online</a>
+  <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <div class="hero-top reveal in">
+    <p class="label center">Ego Hair Studio — Leeds City Centre</p>
+    <h1>Hair, <em>considered.</em></h1>
+    <p class="hero-sub">Cut, colour and styling in the heart of Leeds — calm, precise, personal.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#book">Book an Appointment</a>
+      <a class="btn ghost" href="#services">Explore Services</a>
+    </div>
+    <div class="badges" aria-label="Client ratings">
+      <div class="badge"><b>5.0 <i>★</i></b><span>Fresha · 400 reviews</span></div>
+      <div class="badge"><b>4.6 <i>★</i></b><span>Google · 146 reviews</span></div>
+      <div class="badge"><b>@ego_leeds</b><span>On Instagram</span></div>
+    </div>
+  </div>
+  <figure class="hero-img reveal">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop" alt="Bright, elegant salon interior at Ego Hair Studio, Leeds">
+    <figcaption class="hero-cap"><b>1 York Street</b><span>Leeds City Centre</span></figcaption>
+  </figure>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- SERVICES -->
+<section class="services" id="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="label">Services</p><h2>Everything your hair<br>needs, <em>nothing it doesn’t.</em></h2></div>
+    <p class="lead">Four considered services, tailored in the chair. Tell us the hair you want — we’ll talk through the route, the upkeep and the finish before we begin.</p>
+  </div>
+  <div class="grid4">
+    <article class="card reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1600&auto=format&fit=crop" alt="Precision haircut and finish"></div>
+      <div class="bd"><span class="no">No. 01</span><h3>Cut &amp; Finish</h3><p>Precision cutting shaped to your hair, your face and the way you actually wear it — finished with a polished blow-dry.</p><a href="#book">Book this service →</a></div></article>
+    <article class="card reveal d1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1600&auto=format&fit=crop" alt="Hair colour and balayage application"></div>
+      <div class="bd"><span class="no">No. 02</span><h3>Colour &amp; Balayage</h3><p>From soft, sun-lit balayage to full colour refreshes — dimensional, glossy colour that grows out gracefully.</p><a href="#book">Book this service →</a></div></article>
+    <article class="card reveal d2"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?q=80&w=1600&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=1600&auto=format&fit=crop'" alt="Elegant occasion hair styling"></div>
+      <div class="bd"><span class="no">No. 03</span><h3>Styling &amp; Occasion</h3><p>Blow-dries, waves and occasion hair for the days that matter — weddings, events and everything in between.</p><a href="#book">Book this service →</a></div></article>
+    <article class="card reveal d3"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1600&auto=format&fit=crop" alt="Nourishing hair treatment and blow-dry"></div>
+      <div class="bd"><span class="no">No. 04</span><h3>Treatments</h3><p>Restorative care for dry, damaged or over-processed hair — strength, shine and softness, restored.</p><a href="#book">Book this service →</a></div></article>
+  </div>
+  <p class="note reveal">Not sure what to book? Message us a photo of your hair — we’ll point you to the right service.</p>
+</div></section>
+
+<!-- STUDIO -->
+<section id="studio"><div class="wrap split">
+  <figure class="ph reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=1600&auto=format&fit=crop" alt="Inside the calm, light-filled Ego Hair Studio"></figure>
+  <div class="reveal d1">
+    <p class="label">The Studio</p>
+    <h2>A quieter kind of<br><em>city salon.</em></h2>
+    <p class="lead">Tucked into Leeds city centre on York Street, Ego is where considered hair happens — unhurried consultations, honest advice and finishes that last well beyond the salon door.</p>
+    <div class="stats">
+      <div class="stat"><b>5.0★</b><span>Fresha rating</span></div>
+      <div class="stat"><b>400</b><span>Fresha reviews</span></div>
+      <div class="stat"><b>4.6★</b><span>Google rating</span></div>
+    </div>
+    <ul class="ticks">
+      <li>Consultation first — your hair goals, honestly assessed</li>
+      <li>Colour planned around condition, tone and upkeep</li>
+      <li>City-centre studio, easy to reach on York Street</li>
+    </ul>
+    <a class="btn ghost" href="#gallery">See the Work</a>
+  </div>
+</div></section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="label">Gallery</p><h2>Recent hair,<br><em>real finishes.</em></h2></div>
+    <p class="lead">A glimpse of the studio and the hair that leaves it. Follow <a href="https://www.instagram.com/ego_leeds" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rose)">@ego_leeds</a> for the latest.</p>
+  </div>
+  <div class="g-grid reveal">
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?q=80&w=1200&auto=format&fit=crop" alt="Glossy finished hair portrait"><figcaption>Gloss &amp; Finish</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1200&auto=format&fit=crop" alt="Cutting in the studio"><figcaption>Cut &amp; Finish</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1200&auto=format&fit=crop" alt="Colour work in progress"><figcaption>Colour</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=1200&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1457972729786-0411a3b2b626?q=80&w=1200&auto=format&fit=crop'" alt="Styling tools of the trade"><figcaption>The Details</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200&auto=format&fit=crop" alt="Blow-dry finish"><figcaption>Blow-Dry</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=1200&auto=format&fit=crop" alt="Ego Hair Studio interior"><figcaption>The Studio</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- VISIT / BOOK -->
+<section id="visit"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="label">Visit Us</p><h2>Find us on<br><em>York Street.</em></h2></div>
+    <p class="lead">In the middle of Leeds, minutes from the shops and stations. Book ahead to secure your stylist and your slot.</p>
+  </div>
+  <div class="visit-grid" id="book">
+    <figure class="visit-ph reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop" alt="Ego Hair Studio salon floor, Leeds city centre"></figure>
+    <div class="visit-card reveal d1">
+      <p class="label">Book Online</p>
+      <h2>Your best hair<br><em>starts here.</em></h2>
+      <p class="lead">Choose your service and book in moments — or message us first if you’d like advice on what to book.</p>
+      <div class="rows">
+        <div class="row"><span>Studio</span><b>Ego Hair Studio</b></div>
+        <div class="row"><span>Address</span><b>1 York Street, Leeds City Centre</b></div>
+        <div class="row"><span>Rated</span><b>5.0★ · 400 Fresha reviews</b></div>
+        <div class="row"><span>Google</span><b>4.6★ · 146 reviews</b></div>
+        <div class="row"><span>Instagram</span><b><a href="https://www.instagram.com/ego_leeds" target="_blank" rel="noopener">@ego_leeds</a></b></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="https://wa.me/923076527061?text=Hello%20Ego%20Hair%20Studio%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book an Appointment</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Ego+Hair+Studio+1+York+Street+Leeds" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="bg"><img loading="lazy" src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?q=80&w=1600&auto=format&fit=crop" alt=""></div>
+  <div class="wrap reveal">
+    <p class="label">Ego Hair Studio · Leeds</p>
+    <h2>Ready when<br><em>your hair is.</em></h2>
+    <p>Join the clients behind our 400 five-star Fresha reviews. Book your chair on York Street today.</p>
+    <a class="btn light" href="#book">Book Online</a>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#top"><b>EGO</b><span>Hair Studio · Leeds</span></a>
+      <p>Hair, considered. Cut, colour, styling and treatments at 1 York Street, Leeds city centre.</p></div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="#services">Services</a></li><li><a href="#studio">The Studio</a></li>
+      <li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit &amp; Book</a></li></ul></div>
+    <div><h4>Services</h4><ul>
+      <li><a href="#services">Cut &amp; Finish</a></li><li><a href="#services">Colour &amp; Balayage</a></li>
+      <li><a href="#services">Styling &amp; Occasion</a></li><li><a href="#services">Treatments</a></li></ul></div>
+    <div><h4>Visit</h4><ul>
+      <li>1 York Street</li><li>Leeds City Centre</li>
+      <li><a href="https://www.instagram.com/ego_leeds" target="_blank" rel="noopener">@ego_leeds</a></li>
+      <li>5.0★ · 400 Fresha reviews</li></ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© <span id="yr"></span> Ego Hair Studio, Leeds.</span>
+    <span>Concept demo — made for Ego Hair Studio</span>
+  </div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/923076527061?text=Hello%20Ego%20Hair%20Studio%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L5 29l7.3-1.9c1.2.5 2.4.8 3.7.8 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.2-4.3-.9-3.6-1.5-5.9-5.1-6.1-5.3-.2-.3-1.5-2-1.5-3.7s.9-2.6 1.2-3c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.8-.1l2.6 1.2c.3.2.6.3.7.4 0 .2 0 .9-.3 1.6z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><button id="lbClose" aria-label="Close">✕</button><img id="lbImg" src="" alt="Gallery image enlarged"></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+// marquee
+const words=['Cut & Finish','Colour & Balayage','Styling & Occasion','Treatments','Leeds City Centre','5.0★ on Fresha'];
+const seq=words.map(w=>`<span>${w}</span><i>✦</i>`).join('');
+document.getElementById('mq').innerHTML=seq+seq;
+// slow fade-up reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// gallery lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.querySelectorAll('.g-grid figure').forEach(f=>f.onclick=()=>{lbImg.src=f.querySelector('img').src.replace('w=1200','w=1600');lb.classList.add('open')});
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbClose').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
