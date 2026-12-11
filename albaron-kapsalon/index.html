@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albaron Kapsalon — Kapper & Barbier aan het Stationsplein, Eindhoven</title>
+<meta name="description" content="Albaron Kapsalon, Stationsplein 31 Eindhoven. Knippen dames en heren, perfecte fades, baard en kleur. Speciale sectie voor vrouwen met hoofddoek. 4,8 sterren.">
+<style>
+:root{--teal:#0d5c55;--teal2:#083f3a;--mint:#e7f2ee;--sand:#f6efe3;--ink:#17302c;--mut:#5c726c;--acc:#e8a33d}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;background:#fffdf8;color:var(--ink);line-height:1.65}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:rgba(255,253,248,.95);border-bottom:1px solid #e3ddd0}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--teal2)}.logo span{color:var(--acc)}
+.logo small{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-weight:700}
+nav a{margin-left:1.5rem;font-size:.85rem;font-weight:700;color:var(--mut)}nav a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:.95rem 2rem;border-radius:999px;font-weight:800;font-size:.9rem;border:2px solid var(--teal)}
+.btn:hover{background:var(--teal2)}.btn.light{background:transparent;color:var(--teal)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;background:var(--mint)}
+.hero-copy{padding:9vh 5vw;display:flex;flex-direction:column;justify-content:center}
+.pill{display:inline-block;background:#fff;border:1px solid #cfe0d8;border-radius:999px;padding:.45rem 1.1rem;font-size:.82rem;font-weight:800;color:var(--teal);margin-bottom:1.4rem;width:fit-content}
+h1{font-size:clamp(2.8rem,6.5vw,5.4rem);line-height:1.04;letter-spacing:-.03em;color:var(--teal2)}h1 em{font-style:normal;color:var(--acc)}
+.sub{margin:1.5rem 0 2.2rem;color:var(--mut);font-size:1.13rem;max-width:32rem}
+.hero-img{position:relative;min-height:55vh}.hero-img img{border-radius:0 0 0 90px}
+.badge{position:absolute;left:-1.6rem;bottom:2.2rem;background:#fff;border-radius:20px;padding:1.1rem 1.5rem;box-shadow:0 18px 40px rgba(8,63,58,.22)}
+.badge b{font-size:1.7rem;color:var(--teal2)}.badge span{display:block;font-size:.8rem;color:var(--mut);font-weight:700}
+section{padding:8vh 5vw}.sand{background:var(--sand)}
+.kick{color:var(--acc);font-weight:800;letter-spacing:.26em;font-size:.74rem;text-transform:uppercase;margin-bottom:.8rem}
+h2{font-size:clamp(2rem,4.5vw,3.3rem);letter-spacing:-.025em;color:var(--teal2);margin-bottom:.6rem}
+.lead{color:var(--mut);max-width:38rem;margin-bottom:3rem;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(23,48,44,.08)}
+.card .ph{height:230px;overflow:hidden}.card .ph img{transition:transform .6s}.card:hover .ph img{transform:scale(1.06)}
+.card .tx{padding:1.6rem}.card h3{color:var(--teal2);margin-bottom:.45rem;font-size:1.25rem}.card p{color:var(--mut);font-size:.97rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4.5vw;align-items:center}
+.split .ph{height:540px}.split .ph img{border-radius:34px}
+.split p{color:var(--mut);margin-bottom:1.1rem;font-size:1.05rem}
+.feat{display:flex;gap:1rem;margin-bottom:1.2rem}.feat i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--teal);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}
+.feat b{color:var(--teal2)}.feat p{margin:0;font-size:.97rem}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:4.5vw;align-items:center}.hours .ph{height:440px}.hours .ph img{border-radius:34px}
+table{width:100%;border-collapse:collapse}td{padding:.85rem 0;border-bottom:1px solid #e3ddd0;color:var(--mut)}td:last-child{text-align:right;color:var(--ink);font-weight:700}
+.cta{text-align:center;padding:10vh 5vw;background:linear-gradient(rgba(8,63,58,.86),rgba(8,63,58,.94)),url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&q=80&auto=format&fit=crop') center/cover;color:#fff}
+.cta h2{color:#fff}.cta p{color:#cfe0d8;margin:1rem auto 2.2rem;max-width:32rem}
+.cta .btn{background:var(--acc);border-color:var(--acc);color:#23180a}
+footer{padding:2.6rem 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--mut);font-size:.88rem;border-top:1px solid #e3ddd0}
+@media(max-width:840px){.hero,.split,.hours{grid-template-columns:1fr}nav{display:none}.badge{left:1rem}.split .ph,.hours .ph{height:330px}.hero-img img{border-radius:0}}
+</style></head><body>
+<header class="top"><a class="logo" href="#">Albaron<span>.</span><small>Kapsalon · Eindhoven</small></a>
+<nav><a href="#diensten">Diensten</a><a href="#fade">Fade-specialist</a><a href="#sectie">Speciale sectie</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+31641149080">Boek nu</a></header>
+
+<div class="hero">
+<div class="hero-copy">
+<span class="pill">★ 4,8 — ruim 150 Google-reviews</span>
+<h1>Jouw stijl. Jouw identiteit. <em>Onze passie.</em></h1>
+<p class="sub">Direct aan het Stationsplein in Eindhoven. Knippen voor dames en heren, de perfecte fade, baard en kleur — kom langs en ervaar het zelf.</p>
+<div><a class="btn" href="tel:+31641149080">Maak een afspraak</a> <a class="btn light" href="#diensten">Bekijk diensten</a></div>
+</div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1400&q=80&auto=format&fit=crop" alt="Albaron Kapsalon Eindhoven aan het werk">
+<div class="badge"><b>Stationsplein 31</b><span>5611 BC Eindhoven · centrum</span></div></div>
+</div>
+
+<section id="diensten">
+<p class="kick">Diensten</p><h2>Voor hem én haar</h2>
+<p class="lead">Meer dan alleen knippen: een beleving waar je tot rust komt, goede gesprekken voert en vertrekt met een frisse, zelfverzekerde uitstraling.</p>
+<div class="grid">
+<div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop" alt="Heren knippen en fade"></div><div class="tx"><h3>Heren knippen &amp; fade</h3><p>Van strakke skin fade tot klassieke coupe — met vakmanschap en stijl, precies zoals jij het wilt.</p></div></div>
+<div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80&auto=format&fit=crop" alt="Dames knippen"></div><div class="tx"><h3>Dames knippen</h3><p>Knippen, föhnen en stylen naar de laatste trends, met advies dat past bij jouw haar en gezicht.</p></div></div>
+<div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900&q=80&auto=format&fit=crop" alt="Baard scheren en model"></div><div class="tx"><h3>Baard &amp; scheren</h3><p>Knippen + baard, hoofd scheren met mes, baard scheren en baard in model brengen.</p></div></div>
+<div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=900&q=80&auto=format&fit=crop" alt="Kleurbehandeling"></div><div class="tx"><h3>Kleur</h3><p>Kleurbehandelingen die je look compleet maken — van subtiel tot opvallend.</p></div></div>
+</div></section>
+
+<section class="sand" id="fade"><div class="split">
+<div class="ph"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80&auto=format&fit=crop" alt="De perfecte fade bij Albaron"></div>
+<div><p class="kick">Fade-specialist</p><h2>De perfecte fade, met vakmanschap en stijl</h2>
+<p>Een fade is geen haastklus. Bij Albaron wordt elke overgang strak uitgewerkt, zodat je coupe er van elke kant verzorgd uitziet — ook weken later nog.</p>
+<div class="feat"><i>1</i><div><b>Strakke overgangen</b><p>Van skin tot lengte, naadloos geblend.</p></div></div>
+<div class="feat"><i>2</i><div><b>Baard erbij</b><p>Combineer je fade met baard trimmen of scheren met mes.</p></div></div>
+<div class="feat"><i>3</i><div><b>Centraal gelegen</b><p>Stationsplein 31 — zo binnen vanaf het station.</p></div></div>
+<a class="btn" href="tel:+31641149080">Bel 06 41149080</a></div>
+</div></section>
+
+<section id="sectie"><div class="split">
+<div><p class="kick">Speciale sectie</p><h2>Een eigen sectie voor vrouwen met hoofddoek</h2>
+<p>لدينا قسم خاص للمحجبات — wij hebben een speciale sectie voor vrouwen met hoofddoek, waar je in alle privacy en rust geholpen wordt.</p>
+<p>Knippen, kleur en styling door ervaren handen, in een afgescheiden ruimte waar jij je op je gemak voelt. Maak vooraf een afspraak, dan staat alles voor je klaar.</p>
+<a class="btn" href="mailto:info@albaronkapsalon.nl">Mail voor een afspraak</a></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1200&q=80&auto=format&fit=crop" alt="Rustige salonruimte bij Albaron Kapsalon"></div>
+</div></section>
+
+<section class="sand" id="contact"><div class="hours">
+<div><p class="kick">Openingstijden &amp; contact</p><h2>Loop binnen aan het Stationsplein</h2>
+<table>
+<tr><td>Maandag t/m donderdag</td><td>09:30 – 19:30</td></tr>
+<tr><td>Vrijdag</td><td>09:30 – 20:30</td></tr>
+<tr><td>Zaterdag</td><td>09:30 – 19:30</td></tr>
+<tr><td>Adres</td><td>Stationsplein 31, 5611 BC Eindhoven</td></tr>
+<tr><td>Telefoon</td><td>06 41149080</td></tr>
+<tr><td>E-mail</td><td>info@albaronkapsalon.nl</td></tr>
+</table>
+<p style="margin-top:1.6rem"><a class="btn" href="tel:+31641149080">Bel voor een afspraak</a></p></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1200&q=80&auto=format&fit=crop" alt="Sfeer bij Albaron Kapsalon Eindhoven"></div>
+</div></section>
+
+<div class="cta"><h2>Zorg dat je er altijd op je best uitziet</h2>
+<p>Boek je stoel aan het Stationsplein — voor een fade, een nieuwe coupe of een complete verzorging.</p>
+<a class="btn" href="tel:+31641149080">Boek nu — 06 41149080</a></div>
+
+<footer><span>Albaron Kapsalon · Stationsplein 31, Eindhoven</span><span>info@albaronkapsalon.nl · 06 41149080</span><span>Conceptdemo</span></footer>
+</body></html>
