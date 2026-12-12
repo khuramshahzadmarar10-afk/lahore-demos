@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaticano — Italiaans Restaurant aan de Houtmarkt, Zutphen</title>
+<meta name="description" content="Italiaans restaurant Vaticano in Zutphen: zonovergoten terras aan de Houtmarkt, open keuken, historische gewelfkelder. Dagelijks geopend vanaf 11.00 uur. Reserveer online.">
+<style>
+:root{
+  --groen:#123c33; --groen2:#0c2b24; --rood:#a51f26; --goud:#c19a4b;
+  --creme:#faf5ea; --creme2:#f3ead8; --ink:#241d16; --muted:#6b5f4f;
+  --serif:Georgia,'Playfair Display','Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--creme);line-height:1.65}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.concept{background:var(--groen2);color:#d8c9a3;text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,245,234,.96);border-bottom:1px solid #e3d5ba;backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-family:var(--serif);font-size:1.55rem;letter-spacing:.22em;color:var(--groen);text-decoration:none;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.42em;color:var(--rood);margin-top:4px}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--groen)}
+.btn{display:inline-block;background:var(--rood);color:#fff!important;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{background:#86181e;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff!important}
+.btn.groen{background:var(--groen)} .btn.groen:hover{background:var(--groen2)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,36,.18) 30%,rgba(12,43,36,.86) 88%)}
+.hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:56px;width:100%}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--goud)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,5rem);line-height:1.04;max-width:13ch;margin:14px 0 18px}
+.hero h1 em{color:#f0d9a8}
+.hero p{max-width:56ch;font-size:1.12rem;color:#f4ecdb}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.badge{display:inline-flex;gap:10px;align-items:center;background:rgba(250,245,234,.96);color:var(--ink);border-radius:14px;padding:12px 18px;margin-top:30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.badge b{font-family:var(--serif);font-size:1.7rem;color:var(--groen);line-height:1}
+.badge .stars{color:var(--goud);letter-spacing:.12em}
+.badge span{font-size:.86rem;color:var(--muted);line-height:1.35}
+section{padding:84px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.reverse>.tekst{order:2}
+.foto{border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(36,29,22,.18);position:relative}
+.foto img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.foto figcaption{position:absolute;left:16px;bottom:16px;background:rgba(12,43,36,.88);color:#f4ecdb;padding:9px 15px;border-radius:999px;font-size:.85rem}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3rem);line-height:1.12;color:var(--groen);margin:12px 0 18px}
+.tekst p{color:#463b2e;margin-bottom:16px;font-size:1.05rem}
+.tekst p strong{color:var(--rood)}
+.vinkjes{list-style:none;margin-top:8px;display:grid;gap:10px}
+.vinkjes li{padding-left:32px;position:relative;font-weight:600;color:var(--groen)}
+.vinkjes li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--goud);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.drie{background:var(--groen);color:#f4ecdb}
+.drie h2{color:#fff}.drie .eyebrow{color:#e8cf9a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
+.card img{height:190px;width:100%;object-fit:cover}
+.card div{padding:22px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin-bottom:8px;color:#f0d9a8}
+.card p{font-size:.96rem;color:#e6dcc6}
+.menu-head{max-width:720px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 8px}
+.tab{border:2px solid var(--groen);background:transparent;color:var(--groen);font-weight:700;padding:10px 20px;border-radius:999px;cursor:pointer;font-size:.95rem;font-family:var(--sans)}
+.tab.actief{background:var(--groen);color:#fff}
+.menu-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;margin-top:26px}
+.gerechten{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
+.gerecht{padding:16px 0;border-bottom:1px dashed #d9c8a4}
+.gerecht h3{font-family:var(--serif);font-weight:600;font-size:1.12rem;color:var(--groen)}
+.gerecht p{font-size:.92rem;color:var(--muted)}
+.menu-foto{position:sticky;top:110px}
+.menu-foto img{min-height:520px}
+.menu-notitie{margin-top:26px;background:var(--creme2);border-left:4px solid var(--goud);padding:16px 20px;border-radius:0 12px 12px 0;color:#463b2e}
+.bewijs{position:relative;color:#fff;padding:0}
+.bewijs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.bewijs::after{content:"";position:absolute;inset:0;background:rgba(12,43,36,.84)}
+.bewijs .wrap{position:relative;z-index:2;padding-top:76px;padding-bottom:76px}
+.cijfers{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center;margin-top:14px}
+.cijfer b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);font-weight:500;color:#f0d9a8;line-height:1.05}
+.cijfer span{font-size:.92rem;color:#e6dcc6}
+.praktisch .info{display:grid;gap:18px}
+.info-blok{background:#fff;border:1px solid #e7dbc2;border-radius:16px;padding:22px 24px}
+.info-blok h3{font-family:var(--serif);color:var(--rood);font-weight:600;margin-bottom:6px}
+.info-blok p{color:#463b2e}
+.reserveer{background:var(--creme2)}
+form{background:#fff;border-radius:20px;padding:34px;box-shadow:0 24px 50px rgba(36,29,22,.12);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .vol{grid-column:1/-1}
+label{font-weight:700;font-size:.9rem;color:var(--groen);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #d9c8a4;border-radius:10px;font:inherit;background:#fffdf7}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--goud);border-color:var(--goud)}
+.bedankt{display:none;background:#e9f2ec;border:1.5px solid var(--groen);color:var(--groen2);border-radius:16px;padding:26px;text-align:center;font-size:1.05rem}
+.bedankt b{font-family:var(--serif);font-size:1.5rem;display:block;margin-bottom:6px}
+footer{background:var(--groen2);color:#d9cdb2;padding:48px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer p{font-size:.92rem;max-width:42ch}
+footer .klein{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.82rem;color:#a99a7c}
+@media(max-width:860px){
+  .nav nav a:not(.btn){display:none}
+  .split,.menu-grid{grid-template-columns:1fr;gap:34px}
+  .split.reverse>.tekst{order:0}
+  .cards{grid-template-columns:1fr}
+  .cijfers{grid-template-columns:1fr 1fr;gap:34px 16px}
+  .gerechten{grid-template-columns:1fr}
+  .menu-foto{position:static}.menu-foto img{min-height:300px}
+  .foto img{min-height:300px}
+  form{grid-template-columns:1fr;padding:24px}
+  section{padding:58px 0}
+  .hero{min-height:78vh}
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept / demo — voorbeeld van een nieuwe website voor Vaticano</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">VATICANO<small>RISTORANTE · ZUTPHEN</small></a>
+    <nav>
+      <a href="#verhaal">Ons verhaal</a>
+      <a href="#menu">Menukaart</a>
+      <a href="#praktisch">Bezoek</a>
+      <a class="btn" href="#reserveer">Reserveer</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="https://www.vaticano.nl/img/home-1.jpg" alt="Terras van Italiaans restaurant Vaticano aan de Houtmarkt in Zutphen, met uitzicht op de Wijnhuistoren">
+  <div class="wrap">
+    <p class="eyebrow">Italiaans restaurant · Houtmarkt, Zutphen</p>
+    <h1>Italië, midden op de <em>Houtmarkt.</em></h1>
+    <p>Zon op het terras, de Wijnhuistoren voor je neus en het geluid van de fontein op de achtergrond. Binnen wacht een open keuken en een historische gewelfkelder. Vaticano is het stukje Italië van Zutphen — dagelijks geopend vanaf 11.00 uur, voor lunch én diner.</p>
+    <div class="cta">
+      <a class="btn" href="#reserveer">Reserveer je tafel</a>
+      <a class="btn ghost" href="#menu">Bekijk de menukaart</a>
+    </div>
+    <div class="badge">
+      <b>4,1</b>
+      <span><span class="stars">★★★★☆</span><br>op basis van <strong>400 reviews</strong> op Tripadvisor</span>
+    </div>
+  </div>
+</div>
+
+<!-- VERHAAL -->
+<section id="verhaal">
+  <div class="wrap split">
+    <figure class="foto">
+      <img src="https://www.vaticano.nl/img/home-2.jpg" alt="Interieur van Vaticano met rode stoelen, gedekte tafels en kroonluchter">
+      <figcaption>Binnen bij Vaticano — rustiek, warm, Italiaans</figcaption>
+    </figure>
+    <div class="tekst">
+      <p class="eyebrow" style="color:var(--rood)">Ons verhaal</p>
+      <h2>Een statig pand, een keuken die je ziet werken</h2>
+      <p>Vaticano is gehuisvest in een <strong>statig pand in de gezellige binnenstad van Zutphen</strong>. Stap binnen en je waant je in Italië: een lichte zaak met een open keuken, waar de koks onder je ogen vlees, vis, schelpdieren en vegetarische gerechten bereiden.</p>
+      <p>Beneden wacht de <strong>historische gewelfkelder</strong> — sfeervol voor een diner met z'n tweeën of een gezelschap. Buiten ligt het zonovergoten terras met uitzicht op de Wijnhuistoren en de Drogenapstoren.</p>
+      <ul class="vinkjes">
+        <li>Open keuken — zie je gerecht ontstaan</li>
+        <li>Historische gewelfkelder voor groepen en diners</li>
+        <li>Terras aan de autovrije Houtmarkt</li>
+        <li>Ook afhalen kan, dagelijks tijdens openingstijden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DRIE PLEKKEN -->
+<section class="drie">
+  <div class="wrap">
+    <p class="eyebrow">Drie plekken, één adres</p>
+    <h2>Waar ga je zitten?</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="https://www.vaticano.nl/img/home-1.jpg" alt="Terras van Vaticano aan de Houtmarkt" style="object-position:center 78%">
+        <div><h3>Het terras</h3><p>Zonovergoten, aan de rand van de autovrije markt. Uitzicht op de Wijnhuistoren en de Drogenapstoren, met het vallende water van de fontein als achtergrondmuziek.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://www.vaticano.nl/img/home-2.jpg" alt="Restaurantzaal van Vaticano met rode stoelen" style="object-position:center 30%">
+        <div><h3>Het restaurant</h3><p>Rustieke uitstraling, gedekte tafels en de open keuken in het zicht. Informeel en ontspannen, met een tikje glamour.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://www.vaticano.nl/img/home-2.jpg" alt="Sfeervolle hoek van Vaticano met beeldhouwwerk aan de muur" style="object-position:right center">
+        <div><h3>De gewelfkelder</h3><p>De historische kelder onder het pand: intiem, karaktervol en ideaal voor een bijzonder diner of een gezelschap dat iets te vieren heeft.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <p class="eyebrow" style="color:var(--rood)">Menukaart</p>
+      <h2>Van bruschetta tot burrata — gewoon hier, geen PDF</h2>
+      <p style="color:#463b2e;font-size:1.05rem">Authentieke Italiaanse gerechten, bereid volgens originele recepten: puur, eenvoudig en met de beste ingrediënten. Een greep uit onze kaart:</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab actief" data-cat="antipasti">Antipasti</button>
+      <button class="tab" data-cat="pasta">Pasta</button>
+      <button class="tab" data-cat="pizza">Pizza</button>
+      <button class="tab" data-cat="hoofd">Vlees &amp; vis</button>
+    </div>
+    <div class="menu-grid">
+      <div>
+        <div class="gerechten" id="gerechten"></div>
+        <p class="menu-notitie"><strong>Goed om te weten:</strong> glutenvrije of lactosevrije pasta is mogelijk, je kunt je pizza ook helemaal zelf samenstellen, en alle voorgerechten en salades zijn er ook in maaltijdvariant. Allergie? Vraag het ons — we helpen je graag.</p>
+      </div>
+      <figure class="foto menu-foto">
+        <img src="https://www.vaticano.nl/img/home-2.jpg" alt="Gedekte tafels in restaurant Vaticano, klaar voor het diner" style="object-position:left center">
+        <figcaption>De tafel staat al gedekt</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BEWIJS -->
+<div class="bewijs">
+  <img src="https://www.vaticano.nl/img/home-1.jpg" alt="">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center;color:#e8cf9a">Waarom gasten terugkomen</p>
+    <div class="cijfers">
+      <div class="cijfer"><b>4,1 / 5</b><span>beoordeling op Tripadvisor</span></div>
+      <div class="cijfer"><b>400</b><span>reviews van echte gasten</span></div>
+      <div class="cijfer"><b>7 dagen</b><span>per week geopend, vanaf 11.00 uur</span></div>
+      <div class="cijfer"><b>3 plekken</b><span>terras, restaurant én gewelfkelder</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRAKTISCH -->
+<section class="praktisch" id="praktisch">
+  <div class="wrap split reverse">
+    <figure class="foto">
+      <img src="https://www.vaticano.nl/img/home-1.jpg" alt="Vaticano aan de Houtmarkt in Zutphen met gasten op het terras" style="object-position:center 60%">
+      <figcaption>Houtmarkt 79 — midden in de binnenstad</figcaption>
+    </figure>
+    <div class="tekst">
+      <p class="eyebrow" style="color:var(--rood)">Bezoek ons</p>
+      <h2>Makkelijk te vinden, moeilijk te verlaten</h2>
+      <div class="info">
+        <div class="info-blok"><h3>Adres</h3><p>Houtmarkt 79, 7201 KL Zutphen — aan de rand van de autovrije markt, omringd door parkeermogelijkheden en op loopafstand van het bus- en treinstation.</p></div>
+        <div class="info-blok"><h3>Openingstijden</h3><p>Dagelijks geopend vanaf 11.00 uur voor de lunch. 's Avonds sluit de keuken pas als alle gasten tevreden huiswaarts zijn gekeerd.</p></div>
+        <div class="info-blok"><h3>Afhalen</h3><p>Bestelling afhalen kan dagelijks tijdens openingstijden. Voor dezelfde dag: bel ons vanaf 11.00 uur op 0575 – 542752.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVEER -->
+<section class="reserveer" id="reserveer">
+  <div class="wrap split">
+    <div class="tekst">
+      <p class="eyebrow" style="color:var(--rood)">Reserveren</p>
+      <h2>Zeker van je tafel aan de Houtmarkt?</h2>
+      <p>Op zonnige dagen zit het terras zo vol. Reserveer in een minuut online — kies je moment, het aantal personen en waar je het liefst zit: terras, restaurant of gewelfkelder.</p>
+      <ul class="vinkjes">
+        <li>Direct online, zonder te bellen</li>
+        <li>Lunch vanaf 11.00 uur, diner tot laat</li>
+        <li>Groep of iets te vieren? Vermeld het erbij</li>
+      </ul>
+    </div>
+    <div>
+      <form id="reserveerForm">
+        <div><label for="naam">Naam</label><input id="naam" required placeholder="Je naam"></div>
+        <div><label for="tel">Telefoonnummer</label><input id="tel" type="tel" required placeholder="06 – 12 34 56 78"></div>
+        <div><label for="datum">Datum</label><input id="datum" type="date" required></div>
+        <div><label for="tijd">Tijd</label>
+          <select id="tijd"><option>12.00</option><option>12.30</option><option>13.00</option><option>17.30</option><option selected>18.00</option><option>18.30</option><option>19.00</option><option>19.30</option><option>20.00</option></select></div>
+        <div><label for="personen">Aantal personen</label>
+          <select id="personen"><option>2 personen</option><option>3 personen</option><option>4 personen</option><option>5 personen</option><option>6 personen</option><option>Meer dan 6</option></select></div>
+        <div><label for="plek">Waar zit je het liefst?</label>
+          <select id="plek"><option>Op het terras</option><option>In het restaurant</option><option>In de gewelfkelder</option><option>Maakt niet uit</option></select></div>
+        <div class="vol"><label for="opmerking">Opmerking (optioneel)</label><textarea id="opmerking" rows="3" placeholder="Allergie, kinderstoel, iets te vieren…"></textarea></div>
+        <div class="vol"><button class="btn" type="submit" style="width:100%">Reserveer mijn tafel</button></div>
+      </form>
+      <div class="bedankt" id="bedankt">
+        <b>Grazie mille!</b>
+        Je reserveringsaanvraag is ontvangen. We bevestigen je tafel zo snel mogelijk. Tot ziens aan de Houtmarkt!
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#">VATICANO<small style="color:#e8cf9a">RISTORANTE · ZUTPHEN</small></a>
+      <p style="margin-top:14px">Italiaans restaurant aan de Houtmarkt in Zutphen. Terras, open keuken en historische gewelfkelder — dagelijks geopend vanaf 11.00 uur.</p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">Bezoek</strong><br>Houtmarkt 79<br>7201 KL Zutphen<br>0575 – 542752</p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">Snel naar</strong><br><a href="#menu">Menukaart</a><br><a href="#praktisch">Openingstijden</a><br><a href="#reserveer">Reserveren</a></p>
+    </div>
+    <p class="klein">Concept / demo — dit is een voorbeeldontwerp, geen officiële website van Vaticano. Foto's en menugegevens: vaticano.nl.</p>
+  </div>
+</footer>
+
+<script>
+var MENU = {
+  antipasti: [
+    ["Bruschetta Tradizionale","Tomaat, knoflook en pesto Genovese."],
+    ["Antipasti Misti","Mix van kleine voorgerechtjes: Parmaham, salami, vitello tonnato, carpaccio, caprese, zalm en garnalen."],
+    ["Vitello Tonnato","Dungesneden kalfsvlees met tonijnsaus, rucola en kappertjes."],
+    ["Carpaccio Classico","Dungesneden ossenhaas met Parmezaanse kaas, pijnboompitten, rucola en pesto."],
+    ["Insalata Caprese di Bufala","Traditionele salade met tomaat, basilicum, truffel en buffelmozzarella."],
+    ["Zuppa di Pomodoro","Klassieke tomatensoep met basilicum, pesto en Parmezaanse kaas."]
+  ],
+  pasta: [
+    ["Spaghetti alla Carbonara","Met pancetta, eieren en Parmezaanse kaas."],
+    ["Spaghetti alla Nonna","Stukjes kip, pancetta, champignons en romige pestosaus."],
+    ["Spaghetti alle Vongole","Met venusschelpjes en cherrytomaatjes."],
+    ["Pappardelle ai Gamberoni","Grote garnalen, knoflook, limoen, peterselie en groene asperges."],
+    ["Rigatoni San Marzano","San Marzano-tomaat, pancetta, knoflook en burrata."],
+    ["Pappardelle al Tartufo","Truffelpasta met stukjes ossenhaas en burrata."],
+    ["Lasagna","Traditionele lasagne met bolognese en Parmezaanse kaas."],
+    ["Spaghetti Aglio, Olio","Met knoflook, olijfolie en Spaanse peper."]
+  ],
+  pizza: [
+    ["Margherita","De klassieker: mozzarella, tomaat en oregano."],
+    ["Quattro Formaggi","Tomaat, vier soorten kaas en oregano."],
+    ["Napoli","Mozzarella, tomaat, ansjovis, ui, olijven en kappertjes."],
+    ["Diavola","Salami Spianata Calabra Piccante, Spaanse peper en rucola — voor wie van pittig houdt."],
+    ["Speciale Italia","Parmaham, gedroogde en verse tomaten en rucola."],
+    ["Vaticano","Onze naamgever: Parmaham, Parmezaanse kaas en pittige Calabrese salami."],
+    ["Bufala","Pizza bianca met buffelmozzarella, pesto, rucola en bruschetta-tomaat."],
+    ["Calzone","Dichtgevouwen pizza met salami, ham, champignons, paprika en ui."]
+  ],
+  hoofd: [
+    ["Filetto di Manzo ai Funghi","Stukjes gegrilde ossenhaas met oesterzwammen en gorgonzola."],
+    ["Scaloppine Saltimbocca alla Romana","Kalfsvlees met Parmaham, mozzarella en salie."],
+    ["Agnello al Forno","In rode wijn gestoofde lamschenkel uit de oven, met vijgen, sinaasappel en honing."],
+    ["Gallina alla Siciliana","Vrije-uitloopkip uit de oven met knoflook, tomaat, rozemarijn en kleine chorizoworstjes."],
+    ["Salmone alla Vodka","Zalmfilet met groene asperges en wodkasaus."],
+    ["Scampi alla Diavola","Gebakken scampi met peterselie, knoflook en witte wijn."],
+    ["Orata Grigliata","Hele dorade van de grill, gevuld met tomaat, ui, olijven, limoen en rozemarijn."]
+  ]
+};
+var box = document.getElementById('gerechten');
+function toon(cat){
+  box.innerHTML = MENU[cat].map(function(g){
+    return '<div class="gerecht"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div>';
+  }).join('');
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('actief')});
+    t.classList.add('actief');
+    toon(t.dataset.cat);
+  });
+});
+toon('antipasti');
+
+document.getElementById('reserveerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('bedankt').style.display = 'block';
+});
+</script>
+</body>
+</html>

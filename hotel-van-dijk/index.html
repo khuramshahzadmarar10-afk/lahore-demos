@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel van Dijk — Sfeervol hotel in Kampen aan de IJssel</title>
+<meta name="description" content="Hotel van Dijk in Kampen: monumentaal 3-sterrenhotel aan de IJsselkade, 18 kamers, ontbijtbuffet, terras met uitzicht over de IJssel.">
+<style>
+  :root{
+    --ijssel:#0d3b40; --ijssel-2:#12545c; --water:#2e7d86;
+    --zand:#f4ecdd; --papier:#fbf7ee; --steen:#e7dcc6;
+    --baksteen:#b4552d; --baksteen-2:#96431f;
+    --inkt:#1d2a2b; --grijs:#5c6a6a; --wit:#ffffff;
+    --radius:18px; --schaduw:0 18px 40px rgba(13,59,64,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--inkt);background:var(--papier);line-height:1.65}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.18;color:var(--ijssel)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .concept{background:var(--baksteen);color:#fff;text-align:center;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;font-weight:600}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--steen)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{font-family:Georgia,serif;font-size:1.45rem;font-weight:700;color:var(--ijssel);text-decoration:none}
+  .logo span{color:var(--baksteen)}
+  .logo small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grijs);font-weight:600}
+  .nav-links{display:flex;gap:26px;align-items:center;font-weight:600;font-size:.95rem}
+  .nav-links a{text-decoration:none;color:var(--ijssel)}
+  .nav-links a:hover{color:var(--baksteen)}
+  .btn{display:inline-block;background:var(--baksteen);color:#fff !important;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--baksteen-2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:#fff !important;border:2px solid rgba(255,255,255,.85)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+  .hero{position:relative;color:#fff}
+  .hero img.bg{width:100%;height:min(86vh,720px);min-height:520px;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,42,46,.88) 0%,rgba(9,42,46,.62) 46%,rgba(9,42,46,.12) 78%)}
+  .hero-in{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+  .hero-box{max-width:640px;padding:40px 0}
+  .eyebrow{display:inline-block;background:rgba(244,236,221,.16);border:1px solid rgba(244,236,221,.55);color:var(--zand);padding:6px 14px;border-radius:999px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:20px}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4.1rem);margin-bottom:18px}
+  .hero h1 em{color:#f0c9a8;font-style:italic}
+  .hero p{font-size:1.15rem;color:#eef3f1;max-width:540px;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{position:relative;z-index:3;margin-top:-52px}
+  .stats{background:var(--wit);border-radius:var(--radius);box-shadow:var(--schaduw);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+  .stat{padding:24px 18px;text-align:center;border-right:1px solid var(--steen)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:Georgia,serif;font-size:2rem;color:var(--ijssel)}
+  .stat b .ster{color:var(--baksteen)}
+  .stat span{font-size:.85rem;color:var(--grijs);font-weight:600;letter-spacing:.04em}
+
+  section{padding:84px 0}
+  .kicker{color:var(--baksteen);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin-bottom:12px}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:16px}
+  .lead{font-size:1.08rem;color:#3d4c4c;max-width:640px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .split.rev{direction:rtl}.split.rev>*{direction:ltr}
+  .photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--schaduw);position:relative}
+  .photo img{width:100%;height:100%;min-height:340px;object-fit:cover}
+  .photo figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(9,42,46,.82));color:#fff;padding:34px 20px 14px;font-size:.9rem;font-weight:600}
+  .punten{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .punten li{padding-left:32px;position:relative;font-weight:600;color:#33464a}
+  .punten li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--water);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+  .alt{background:var(--zand)}
+  .donker{background:var(--ijssel);color:#e8efed}
+  .donker h2,.donker h3{color:#fff}
+  .donker .lead{color:#cfe0dc}
+
+  .kamers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+  .kamer{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 28px rgba(13,59,64,.10);display:flex;flex-direction:column}
+  .kamer img{width:100%;height:215px;object-fit:cover}
+  .kamer .in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .kamer h3{font-size:1.25rem}
+  .kamer p{color:#46565a;font-size:.96rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--zand);color:var(--ijssel);font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px}
+  .tag.hot{background:var(--baksteen);color:#fff}
+  .kamer .voet{font-weight:700;color:var(--water);font-size:.92rem}
+
+  .fac{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  .fac div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+  .fac b{display:block;color:#f0c9a8;margin-bottom:4px}
+  .fac span{font-size:.94rem;color:#d7e4e0}
+
+  .bewijs{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .score{background:#fff;border-radius:var(--radius);box-shadow:var(--schaduw);padding:36px;text-align:center}
+  .score .cijfer{font-family:Georgia,serif;font-size:5rem;line-height:1;color:var(--ijssel)}
+  .score .sterren{color:var(--baksteen);font-size:1.6rem;letter-spacing:.25em;margin:10px 0 6px}
+  .score p{color:var(--grijs);font-weight:600}
+  .bewijs-rij{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .bewijs-rij div{background:#fff;border:1px solid var(--steen);border-radius:14px;padding:18px 12px;text-align:center}
+  .bewijs-rij b{display:block;font-family:Georgia,serif;font-size:1.5rem;color:var(--ijssel)}
+  .bewijs-rij span{font-size:.82rem;color:var(--grijs);font-weight:600}
+
+  .reserveer{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+  .info-kaart{background:var(--ijssel);color:#e8efed;border-radius:var(--radius);overflow:hidden;box-shadow:var(--schaduw)}
+  .info-kaart img{width:100%;height:230px;object-fit:cover}
+  .info-kaart .in{padding:28px}
+  .info-kaart h3{color:#fff;font-size:1.4rem;margin-bottom:14px}
+  .info-kaart dl{display:grid;gap:12px;font-size:.98rem}
+  .info-kaart dt{color:#f0c9a8;font-weight:800;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase}
+  .info-kaart dd{margin-top:-8px}
+  .info-kaart a{color:#fff;font-weight:700}
+  form{background:#fff;border-radius:var(--radius);box-shadow:var(--schaduw);padding:34px}
+  form h3{font-size:1.5rem;margin-bottom:6px}
+  form>p{color:var(--grijs);margin-bottom:22px;font-size:.96rem}
+  .veld{margin-bottom:16px}
+  .rij{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:700;font-size:.88rem;color:var(--ijssel);margin-bottom:6px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--steen);border-radius:12px;font:inherit;background:var(--papier);color:var(--inkt)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--water);border-color:var(--water)}
+  form .btn{width:100%;padding:16px;font-size:1.05rem}
+  .klein{font-size:.82rem;color:var(--grijs);text-align:center;margin-top:14px}
+  .bedankt{display:none;background:#e9f4ec;border:1.5px solid #9fd3ae;color:#1e5c33;border-radius:14px;padding:22px;text-align:center;font-weight:600}
+  .bedankt b{display:block;font-family:Georgia,serif;font-size:1.35rem;margin-bottom:6px}
+
+  footer{background:#092a2e;color:#b9cdc9;padding:44px 0 34px;font-size:.94rem}
+  .voet{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  footer .logo{color:#fff}
+  footer a{color:#e8efed}
+
+  @media(max-width:900px){
+    .nav-links a:not(.btn){display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat{border-bottom:1px solid var(--steen)}
+    .split,.bewijs,.reserveer{grid-template-columns:1fr;gap:34px}
+    .kamers{grid-template-columns:1fr 1fr}
+    section{padding:60px 0}
+  }
+  @media(max-width:600px){
+    .kamers,.fac,.rij,.bewijs-rij{grid-template-columns:1fr}
+    .hero img.bg{min-height:560px}
+    .hero-stats{margin-top:-34px}
+    form{padding:26px 20px}
+    .score .cijfer{font-size:4rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept">Concept / demo — voorbeeld van een vernieuwde website</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Hotel <span>van Dijk</span><small>Kampen · aan de IJssel</small></a>
+    <nav class="nav-links">
+      <a href="#hotel">Het hotel</a>
+      <a href="#kamers">Kamers</a>
+      <a href="#faciliteiten">Faciliteiten</a>
+      <a href="#kampen">Kampen</a>
+      <a href="#reviews">Reviews</a>
+      <a class="btn" href="#reserveren">Reserveer</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="bg" src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Hotel-van-Dijk-gebouw.jpg" alt="Het monumentale pand van Hotel van Dijk aan de IJsselkade in Kampen">
+  <div class="hero-in">
+    <div class="wrap">
+      <div class="hero-box">
+        <span class="eyebrow">Monumentaal pand · IJsselkade 30, Kampen</span>
+        <h1>Wakker worden met de <em>IJssel</em> voor de deur</h1>
+        <p>Een sfeervol 3-sterrenhotel in een monumentaal pand, pal aan het IJsselfront en op loopafstand van de winkelstraten, musea en stadspoorten van de eeuwenoude Hanzestad Kampen.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#reserveren">Reserveer uw kamer</a>
+          <a class="btn ghost" href="#kamers">Bekijk de kamers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hero-stats">
+  <div class="stats">
+    <div class="stat"><b>4,4<span class="ster">/5</span></b><span>Tripadvisor-score</span></div>
+    <div class="stat"><b>89</b><span>gastenreviews</span></div>
+    <div class="stat"><b>18</b><span>kamers · 37 bedden</span></div>
+    <div class="stat"><b>3<span class="ster">★</span></b><span>monumentaal hotel</span></div>
+  </div>
+</div>
+
+<!-- VERHAAL -->
+<section id="hotel">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Welkom bij Hotel van Dijk</p>
+      <h2>Klein hotel, groot uitzicht — midden in de Hanzestad</h2>
+      <p class="lead">Hotel van Dijk is geen anonieme keten, maar een karakteristiek familiehotel in een monumentaal gebouw aan de IJssel. Binnen loopt u zo het historische centrum in; buiten kijkt u uit over het water, de zeilboten en het stadsfront van Kampen.</p>
+      <ul class="punten">
+        <li>Direct aan het IJsselfront, in het centrum van Kampen</li>
+        <li>18 comfortabele, sfeervolle kamers — van eenpersoons tot familiekamer</li>
+        <li>Dagelijks een uitgebreid ontbijtbuffet in de ontbijtzaal</li>
+        <li>Intieme bar, lounge en terras met uitzicht over de IJssel</li>
+      </ul>
+    </div>
+    <figure class="photo">
+      <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/kampen-en-omgeving-10.jpg" alt="Kampen en omgeving aan de IJssel">
+      <figcaption>Het stadsfront van Kampen — alleen dat is al een bezoek waard.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- KAMERS -->
+<section id="kamers" class="alt">
+  <div class="wrap">
+    <p class="kicker">Onze kamers</p>
+    <h2>18 kamers, elk met eigen douche en toilet</h2>
+    <p class="lead">Alle kamers zijn modern en gezellig ingericht, met douche, toilet, televisie, centrale verwarming en gratis wifi. Het ontbijt is inbegrepen — zo begint uw dag in Kampen goed.</p>
+
+    <div class="kamers">
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Kamer-53-1pk-nr.-1-eenpersoonskamer.jpg" alt="Eenpersoonskamer van Hotel van Dijk">
+        <div class="in">
+          <h3>Eenpersoonskamer</h3>
+          <p>Moderne, rustige kamer voor wie alleen reist — voor werk of een weekend Kampen. Alles bij de hand, niets te veel.</p>
+          <div class="tags"><span class="tag">1 persoon</span><span class="tag">Douche &amp; toilet</span><span class="tag">Gratis wifi</span></div>
+          <p class="voet">Ontbijt inbegrepen</p>
+        </div>
+      </article>
+
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Kamer-55-2pk-nr-1-standaard-1.jpg" alt="Tweepersoonskamer van Hotel van Dijk">
+        <div class="in">
+          <h3>Tweepersoonskamer</h3>
+          <p>Comfortabele tweepersoonskamer met televisie en verwarming. Sommige tweepersoonskamers hebben standaard een balkon.</p>
+          <div class="tags"><span class="tag">2 personen</span><span class="tag">Douche &amp; toilet</span><span class="tag">Soms balkon</span></div>
+          <p class="voet">Ontbijt inbegrepen</p>
+        </div>
+      </article>
+
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/tweepersoonskamer-met-uitzicht-op-ijssel.jpg" alt="Tweepersoonskamer met uitzicht op de IJssel">
+        <div class="in">
+          <h3>Tweepersoonskamer met IJsselzicht</h3>
+          <p>Onze mooiste ligging: wakker worden en direct uitkijken over de IJssel. Modern ingericht, met eigen douche, toilet en gratis wifi.</p>
+          <div class="tags"><span class="tag hot">Uitzicht op de IJssel</span><span class="tag">2 personen</span><span class="tag">Gratis wifi</span></div>
+          <p class="voet">Ontbijt inbegrepen</p>
+        </div>
+      </article>
+
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Kamer-51-driepersoonskamer-nr-2.jpg" alt="Driepersoonskamer van Hotel van Dijk">
+        <div class="in">
+          <h3>Driepersoonskamer</h3>
+          <p>Gezellige, modern ingerichte kamer op de bovenste verdieping, met drie aparte bedden — ideaal voor vrienden of gezin.</p>
+          <div class="tags"><span class="tag">3 personen</span><span class="tag">3 aparte bedden</span><span class="tag">Bovenste verdieping</span></div>
+          <p class="voet">Ontbijt inbegrepen</p>
+        </div>
+      </article>
+
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/vierpersoonskamer.jpg" alt="Familiekamer voor vier personen van Hotel van Dijk">
+        <div class="in">
+          <h3>Familiekamer — vier personen</h3>
+          <p>Ruime vierpersoonskamer op de bovenste verdieping, met aparte bedden en uitzicht op de IJssel. Fijn voor een gezinsuitje in Kampen.</p>
+          <div class="tags"><span class="tag hot">Uitzicht op de IJssel</span><span class="tag">4 personen</span><span class="tag">Aparte bedden</span></div>
+          <p class="voet">Ontbijt inbegrepen</p>
+        </div>
+      </article>
+
+      <article class="kamer">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Ontbijtzaal-feest-vergaderzaal.jpg" alt="Ontbijtzaal van Hotel van Dijk met uitzicht over de IJssel">
+        <div class="in">
+          <h3>Elke ochtend: ontbijtbuffet</h3>
+          <p>Bij elke kamer hoort een uitgebreid ontbijtbuffet in onze lichte ontbijtzaal — met uitzicht over het water als extraatje.</p>
+          <div class="tags"><span class="tag">Dagelijks</span><span class="tag">Ontbijtzaal</span><span class="tag">IJsselzicht</span></div>
+          <p class="voet">Inbegrepen bij uw verblijf</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITEITEN -->
+<section id="faciliteiten" class="donker">
+  <div class="wrap split rev">
+    <div>
+      <p class="kicker">Faciliteiten</p>
+      <h2>Alles voor een onbezorgd verblijf</h2>
+      <p class="lead">Van een drankje in de bar tot een fiets voor de IJsseldelta: in en rond het hotel is alles geregeld. Het hele hotel is rookvrij en wifi is overal gratis.</p>
+      <div class="fac">
+        <div><b>Bar &amp; lounge</b><span>Intieme bar en lounge om de dag rustig af te sluiten.</span></div>
+        <div><b>Terras aan de IJssel</b><span>Buiten zitten met uitzicht over het water.</span></div>
+        <div><b>Gratis wifi</b><span>Draadloos internet in het hele hotel.</span></div>
+        <div><b>Fietsverhuur</b><span>Fietsen te huur via Van Dijk Bikes, voor routes door de IJsseldelta.</span></div>
+        <div><b>Bagage &amp; wasserij</b><span>Bagageopslag, wasserijservice en lunchpakketten op aanvraag.</span></div>
+        <div><b>Vergaderen tot 40 personen</b><span>Ontbijt-/vergaderzaal van 85 m² met IJsselzicht, flip-over en airco.</span></div>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/terras-hotelvandijk.jpg" alt="Terras van Hotel van Dijk aan de IJssel">
+      <figcaption>Het terras van Hotel van Dijk, direct aan de IJssel.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- KAMPEN -->
+<section id="kampen">
+  <div class="wrap split">
+    <figure class="photo">
+      <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/21587332_2028559254044270_6030734455898548792_o.jpg" alt="Sfeer bij Hotel van Dijk in Kampen">
+      <figcaption>Sfeervol verblijven in het hart van de Hanzestad.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Ontdek Kampen</p>
+      <h2>Middeleeuwse poorten, musea — en de IJsseldelta om de hoek</h2>
+      <p class="lead">Kampen is een eeuwenoude Hanzestad met een historisch centrum vol monumentale gebouwen en prachtige middeleeuwse stadspoorten. Vanuit het hotel loopt u er zo naartoe.</p>
+      <ul class="punten">
+        <li>Winkelstraten, musea en horeca op loopafstand</li>
+        <li>Fiets- en wandelroutes door de groene IJsseldelta</li>
+        <li>Zeilen, vissen, rondvaarten over de IJssel en watersport in de omgeving</li>
+        <li>Ook Zwolle, Elburg, Hattem en IJsselmuiden zijn dichtbij</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="alt">
+  <div class="wrap bewijs">
+    <div>
+      <p class="kicker">Wat gasten zeggen</p>
+      <h2>Beoordeeld met een 4,4 uit 5</h2>
+      <p class="lead">Gasten waarderen Hotel van Dijk op Tripadvisor met <strong>4,4 van de 5</strong>, op basis van <strong>89 reviews</strong>. Een klein hotel met persoonlijke service — en dat merken gasten.</p>
+      <p class="lead" style="margin-top:14px">Ergens gelezen dat we volgeboekt zijn? Neem altijd direct contact met ons op — vaak is er toch nog een kamer vrij.</p>
+      <div class="bewijs-rij">
+        <div><b>18</b><span>kamers</span></div>
+        <div><b>37</b><span>bedden</span></div>
+        <div><b>40</b><span>personen vergaderen</span></div>
+      </div>
+    </div>
+    <div class="score">
+      <div class="cijfer">4,4</div>
+      <div class="sterren">★★★★☆</div>
+      <p>Tripadvisor-score<br>op basis van 89 gastenreviews</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVEREN -->
+<section id="reserveren">
+  <div class="wrap">
+    <p class="kicker">Reserveren</p>
+    <h2>Reserveer direct bij het hotel</h2>
+    <p class="lead" style="margin-bottom:44px">Vul het formulier in en wij bevestigen uw reservering per e-mail. Liever eerst iets vragen? Mail ons gerust — wij reageren persoonlijk.</p>
+
+    <div class="reserveer">
+      <aside class="info-kaart">
+        <img src="https://www.hotelvandijk.nl/wp-content/uploads/2018/08/Hotel-van-Dijk-gebouw.jpg" alt="Hotel van Dijk aan de IJsselkade in Kampen">
+        <div class="in">
+          <h3>Hotel van Dijk</h3>
+          <dl>
+            <dt>Adres</dt>
+            <dd>IJsselkade 30<br>8261 AC Kampen, Nederland</dd>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:info@hotelvandijk.nl">info@hotelvandijk.nl</a></dd>
+            <dt>Inchecken</dt>
+            <dd>14:00 – 21:00</dd>
+            <dt>Uitchecken</dt>
+            <dd>tot 10:30</dd>
+            <dt>Parkeren</dt>
+            <dd>Parkeren kan in de omgeving van het hotel; op zondag is parkeren in de stad gratis. Gratis parkeren kan ook over de brug, achter het station.</dd>
+          </dl>
+        </div>
+      </aside>
+
+      <form id="reserveer-form" novalidate>
+        <h3>Uw reserveringsaanvraag</h3>
+        <p>Dit is een demoformulier — er wordt niets verzonden.</p>
+        <div class="rij">
+          <div class="veld">
+            <label for="naam">Naam *</label>
+            <input id="naam" name="naam" type="text" placeholder="Uw naam" required>
+          </div>
+          <div class="veld">
+            <label for="email">E-mailadres *</label>
+            <input id="email" name="email" type="email" placeholder="u@voorbeeld.nl" required>
+          </div>
+        </div>
+        <div class="rij">
+          <div class="veld">
+            <label for="aankomst">Aankomst *</label>
+            <input id="aankomst" name="aankomst" type="date" required>
+          </div>
+          <div class="veld">
+            <label for="vertrek">Vertrek *</label>
+            <input id="vertrek" name="vertrek" type="date" required>
+          </div>
+        </div>
+        <div class="rij">
+          <div class="veld">
+            <label for="gasten">Aantal gasten</label>
+            <select id="gasten" name="gasten">
+              <option>1 gast</option><option selected>2 gasten</option>
+              <option>3 gasten</option><option>4 gasten</option><option>Groep (5+)</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="kamer">Kamertype</label>
+            <select id="kamer" name="kamer">
+              <option>Eenpersoonskamer</option>
+              <option selected>Tweepersoonskamer</option>
+              <option>Tweepersoonskamer met IJsselzicht</option>
+              <option>Driepersoonskamer</option>
+              <option>Familiekamer (4 personen)</option>
+              <option>Geen voorkeur</option>
+            </select>
+          </div>
+        </div>
+        <div class="veld">
+          <label for="bericht">Wensen of vragen</label>
+          <textarea id="bericht" name="bericht" rows="3" placeholder="Bijvoorbeeld: graag een kamer met uitzicht op de IJssel…"></textarea>
+        </div>
+        <button class="btn" type="submit">Verstuur reserveringsaanvraag</button>
+        <p class="klein">Wij bevestigen uw aanvraag persoonlijk per e-mail.</p>
+        <div class="bedankt" id="bedankt" role="status">
+          <b>Bedankt voor uw aanvraag!</b>
+          <span id="bedankt-tekst">Wij nemen zo snel mogelijk contact met u op om uw verblijf te bevestigen.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap voet">
+    <div>
+      <a class="logo" href="#">Hotel <span>van Dijk</span></a>
+      <p style="margin-top:10px">IJsselkade 30 · 8261 AC Kampen<br>
+      <a href="mailto:info@hotelvandijk.nl">info@hotelvandijk.nl</a></p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">Sfeervol hotel in Kampen aan de IJssel</strong><br>
+      18 kamers · ontbijtbuffet · terras · bar &amp; lounge</p>
+      <p style="margin-top:10px;font-size:.85rem">Concept / demo — foto's en gegevens van hotelvandijk.nl</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('reserveer-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var naam = document.getElementById('naam').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var aankomst = document.getElementById('aankomst').value;
+    var vertrek = document.getElementById('vertrek').value;
+    if (!naam || !email || !aankomst || !vertrek) {
+      alert('Vul alstublieft uw naam, e-mailadres en de data in.');
+      return;
+    }
+    var kamer = document.getElementById('kamer').value;
+    document.getElementById('bedankt-tekst').textContent =
+      'Bedankt, ' + naam + '! Uw aanvraag voor een ' + kamer.toLowerCase() +
+      ' is ontvangen (demo). In de echte website ontvangt u nu een bevestiging op ' + email + '.';
+    var box = document.getElementById('bedankt');
+    box.style.display = 'block';
+    box.scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+</script>
+</body>
+</html>

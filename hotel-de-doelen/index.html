@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel de Doelen Leiden — Slapen aan het Rapenburg</title>
+<meta name="description" content="Concept/demo: Hotel de Doelen, Rapenburg 2 in Leiden. Familiehotel in een patriciërshuis uit 1638, direct in het centrum.">
+<style>
+:root{
+  --groen:#16352b; --groen2:#1f4a3a; --messing:#b08a4f; --messing2:#d6b57e;
+  --creme:#f7f1e5; --papier:#fffdf7; --inkt:#23201a; --zacht:#6b6455; --lijn:#e3d8c3;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--inkt);background:var(--creme);line-height:1.65}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.demo-balk{background:var(--groen);color:#e9dfc9;text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px}
+.demo-balk b{color:var(--messing2);font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(247,241,229,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em;color:var(--groen)}
+.logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--messing);margin-top:1px}
+.nav nav{display:flex;gap:26px;font-size:.92rem}
+.nav nav a{text-decoration:none;color:var(--inkt)}
+.nav nav a:hover{color:var(--groen2);text-decoration:underline;text-underline-offset:4px}
+.knop{display:inline-block;background:var(--groen);color:#f7f1e5;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--groen);cursor:pointer;transition:.2s}
+.knop:hover{background:var(--groen2);transform:translateY(-1px)}
+.knop.licht{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.knop.licht:hover{background:rgba(255,255,255,.14)}
+.knop.klein{padding:10px 20px;font-size:.88rem}
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff}
+.hero .achter{position:absolute;inset:0}
+.hero .achter::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,32,25,.28),rgba(12,32,25,.08) 40%,rgba(12,32,25,.82))}
+.hero-inhoud{position:relative;z-index:2;padding:120px 0 64px;width:100%}
+.oog{font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:var(--messing2);font-weight:700}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.08;max-width:15ch;margin:16px 0 18px}
+h1 em{font-style:italic;color:var(--messing2)}
+.hero p.lead{max-width:56ch;font-size:1.12rem;color:#f0e9d8}
+.hero-acties{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-feiten{display:flex;flex-wrap:wrap;gap:0;margin-top:46px;border-top:1px solid rgba(255,255,255,.35)}
+.hero-feiten div{padding:16px 28px 4px 0;margin-right:28px}
+.hero-feiten b{font-family:var(--serif);font-size:1.7rem;font-weight:400;display:block;line-height:1.1}
+.hero-feiten span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#dcd2ba}
+/* SECTIES */
+section{padding:86px 0}
+.kop{max-width:680px;margin-bottom:44px}
+.kop .oog{color:var(--messing)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;color:var(--groen);margin:12px 0 14px}
+.kop p{color:var(--zacht);font-size:1.05rem}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.boog{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 50px rgba(22,53,43,.20)}
+.boog.breed{aspect-ratio:5/4;border-radius:18px}
+.tekst p{margin-bottom:16px;color:#403b31}
+.tekst p b{color:var(--groen)}
+.tijdlijn{margin-top:28px;border-left:2px solid var(--lijn);padding-left:24px;display:grid;gap:20px}
+.tijdlijn div{position:relative}
+.tijdlijn div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--messing);border:3px solid var(--creme)}
+.tijdlijn b{font-family:var(--serif);color:var(--groen);font-size:1.15rem}
+.tijdlijn span{display:block;color:var(--zacht);font-size:.95rem}
+/* KAMERS */
+.kamers{background:var(--groen);color:#efe8d6}
+.kamers h2{color:#fff}.kamers .kop p{color:#c9bfa4}
+.kamer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kamer{background:#1c4234;border:1px solid #2c5747;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.kamer .foto{aspect-ratio:4/3;overflow:hidden}
+.kamer .foto img{transition:transform .5s}
+.kamer:hover .foto img{transform:scale(1.05)}
+.kamer .inhoud{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kamer h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:#fff}
+.kamer ul{list-style:none;font-size:.92rem;color:#cfc4a8;display:grid;gap:6px}
+.kamer ul li::before{content:"— ";color:var(--messing2)}
+.kamer .voet{margin-top:auto;padding-top:14px;border-top:1px solid #2c5747;font-size:.85rem;color:#a99e82}
+.kamers-noot{margin-top:26px;font-size:.92rem;color:#b7ab8e}
+/* FACILITEITEN */
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fac{background:var(--papier);border:1px solid var(--lijn);border-radius:16px;padding:24px}
+.fac .icoon{font-size:1.4rem;margin-bottom:10px}
+.fac h3{font-family:var(--serif);font-weight:400;color:var(--groen);font-size:1.15rem;margin-bottom:6px}
+.fac p{font-size:.94rem;color:var(--zacht)}
+/* REVIEWS */
+.reviews{background:#efe6d2}
+.score-rij{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:36px}
+.score{background:var(--papier);border:1px solid var(--lijn);border-radius:16px;padding:20px 26px;min-width:210px}
+.score b{font-family:var(--serif);font-size:2.1rem;font-weight:400;color:var(--groen);display:block;line-height:1.1}
+.score span{font-size:.85rem;color:var(--zacht)}
+.review-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.citaten{display:grid;gap:18px}
+.citaat{background:var(--papier);border-left:4px solid var(--messing);border-radius:0 14px 14px 0;padding:22px 26px}
+.citaat p{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#37322a}
+.citaat footer{margin-top:10px;font-size:.85rem;color:var(--zacht);font-style:normal;font-family:var(--sans)}
+/* LOCATIE + FORMULIER */
+.loc-lijst{list-style:none;display:grid;gap:14px;margin-top:8px}
+.loc-lijst li{display:flex;gap:14px;align-items:flex-start}
+.loc-lijst .punt{flex:none;width:38px;height:38px;border-radius:50%;background:#e9dec6;display:grid;place-items:center;font-size:1rem}
+.loc-lijst b{color:var(--groen);display:block}
+.loc-lijst span{color:var(--zacht);font-size:.94rem}
+.reserveer{background:var(--groen);color:#efe8d6}
+.reserveer h2{color:#fff}.reserveer .kop p{color:#c9bfa4}
+.form-kaart{background:var(--papier);color:var(--inkt);border-radius:20px;padding:34px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.form-kaart h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--groen);margin-bottom:6px}
+.form-kaart>p{color:var(--zacht);font-size:.95rem;margin-bottom:22px}
+.veld{margin-bottom:16px}
+.veld label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--groen)}
+.veld input,.veld select,.veld textarea{width:100%;padding:12px 14px;border:1px solid var(--lijn);border-radius:10px;font:inherit;font-size:.97rem;background:#fff}
+.veld input:focus,.veld select:focus,.veld textarea:focus{outline:2px solid var(--messing);border-color:transparent}
+.rij2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-kaart .knop{width:100%;text-align:center;margin-top:6px}
+.bedankt{display:none;text-align:center;padding:26px 6px}
+.bedankt .vink{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#e9dec6;display:grid;place-items:center;font-size:1.7rem;color:var(--groen)}
+.bedankt h3{margin-bottom:8px}
+.bedankt p{color:var(--zacht)}
+.contact-regels{margin-top:26px;display:grid;gap:12px;font-size:.98rem}
+.contact-regels a{color:var(--messing2);text-decoration:none}
+.contact-regels a:hover{text-decoration:underline}
+footer.site{background:#10281f;color:#a99e82;padding:44px 0;font-size:.9rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer.site .logo{color:#efe8d6}
+@media(max-width:900px){
+  .kamer-grid{grid-template-columns:1fr 1fr}
+  .fac-grid{grid-template-columns:1fr 1fr}
+  .twee,.review-grid{grid-template-columns:1fr;gap:36px}
+  .boog{aspect-ratio:4/3}
+  .nav nav{display:none}
+  section{padding:60px 0}
+}
+@media(max-width:560px){
+  .kamer-grid,.fac-grid,.rij2{grid-template-columns:1fr}
+  .hero{min-height:82vh}
+  .hero-feiten div{padding-right:16px;margin-right:16px}
+  .form-kaart{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-balk"><b>Concept / demo</b> &nbsp;·&nbsp; Voorstel voor een nieuwe website — geen officiële pagina</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Hotel de Doelen<small>Leiden · Rapenburg</small></div>
+    <nav>
+      <a href="#verhaal">Ons verhaal</a>
+      <a href="#kamers">Kamers</a>
+      <a href="#faciliteiten">Faciliteiten</a>
+      <a href="#gasten">Gasten</a>
+      <a href="#locatie">Locatie</a>
+    </nav>
+    <a class="knop klein" href="#reserveren">Reserveren</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="achter"><img src="https://dedoelen.com/wp-content/uploads/2024/05/home.jpg" alt="Hotel de Doelen aan het Rapenburg in Leiden"></div>
+  <div class="wrap hero-inhoud">
+    <div class="oog">Rapenburg 2 · Direct in het centrum van Leiden</div>
+    <h1>Slapen in een patriciërshuis uit <em>1638</em>, aan de mooiste gracht van Leiden.</h1>
+    <p class="lead">Hotel de Doelen is geen ketenhotel, maar een familiehotel: sinds 1978 in handen van familie Bakker. Buiten stroomt het Rapenburg voorbij, binnen wacht een rustige kamer, een persoonlijk welkom en de hele stad op loopafstand.</p>
+    <div class="hero-acties">
+      <a class="knop" href="#reserveren">Controleer beschikbaarheid</a>
+      <a class="knop licht" href="#kamers">Bekijk de kamers</a>
+    </div>
+    <div class="hero-feiten">
+      <div><b>1638</b><span>Bouwjaar van het pand</span></div>
+      <div><b>1978</b><span>Familie Bakker eigenaar</span></div>
+      <div><b>±10 min</b><span>Lopen naar het station</span></div>
+      <div><b>4</b><span>Kamertypes, 1–2 personen</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VERHAAL -->
+<section id="verhaal">
+  <div class="wrap twee">
+    <div class="boog"><img src="https://dedoelen.com/wp-content/uploads/2015/03/afbeelding-086-1.jpg" alt="Interieur van Hotel de Doelen"></div>
+    <div class="tekst">
+      <div class="oog" style="color:var(--messing)">Ons verhaal</div>
+      <h2>Een huis waar burgemeesters woonden — nu slaapt u er.</h2>
+      <p>Het Rapenburg geldt als een van de mooiste grachten van Nederland; zelfs leden van het koninklijk huis woonden hier tijdens hun studie. Op nummer 2 staat een fraai patriciërshuis, gebouwd in <b>1638</b> in Hollands classicistische stijl. Door de eeuwen heen woonden er verschillende burgemeesters van Leiden.</p>
+      <p>Die geschiedenis ziet u nog overal terug: het houten beeldsnijwerk van de schoorsteen in Pieter Post-stijl, het bloemstuk in de ontbijtzaal van rond 1700, en het stucwerk en de gebeeldhouwde trap uit 1767.</p>
+      <div class="tijdlijn">
+        <div><b>1638</b><span>Het patriciërshuis aan het Rapenburg wordt gebouwd.</span></div>
+        <div><b>1945</b><span>Restaurant De Doelen opent in het pand.</span></div>
+        <div><b>1978</b><span>Familie Bakker wordt eigenaar van het pand.</span></div>
+        <div><b>1983</b><span>De eerste hotelkamers openen; later wordt het hele pand hotel.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAMERS -->
+<section class="kamers" id="kamers">
+  <div class="wrap">
+    <div class="kop">
+      <div class="oog">Onze kamers</div>
+      <h2>Klassiek of modern — altijd rustig, altijd persoonlijk.</h2>
+      <p>Van een compacte eenpersoonskamer tot een suite met queen bed. Elke kamer heeft een eigen badkamer met douche en toilet, televisie en gratis wifi in het hele hotel.</p>
+    </div>
+    <div class="kamer-grid">
+      <article class="kamer">
+        <div class="foto"><img src="https://dedoelen.com/wp-content/uploads/2015/12/suite-klein.jpg" alt="Suite van Hotel de Doelen"></div>
+        <div class="inhoud">
+          <h3>Suite</h3>
+          <ul><li>Queen bed</li><li>Maximaal 2 personen</li><li>De ruimste kamer van het huis</li></ul>
+          <div class="voet">Voor wie het Rapenburg-verblijf groots wil beleven.</div>
+        </div>
+      </article>
+      <article class="kamer">
+        <div class="foto"><img src="https://dedoelen.com/wp-content/uploads/2015/12/luxe-kamer-klein1.jpg" alt="Luxe kamer van Hotel de Doelen"></div>
+        <div class="inhoud">
+          <h3>Luxe</h3>
+          <ul><li>Tweepersoonsbed of 2 eenpersoonsbedden</li><li>Maximaal 2 personen</li><li>Extra comfort en ruimte</li></ul>
+          <div class="voet">Fijn voor stellen én voor twee reizigers apart.</div>
+        </div>
+      </article>
+      <article class="kamer">
+        <div class="foto"><img src="https://dedoelen.com/wp-content/uploads/2015/12/2-persoons-kamer-klein.jpg" alt="Standaard tweepersoonskamer van Hotel de Doelen"></div>
+        <div class="inhoud">
+          <h3>Standaard 2-persoons</h3>
+          <ul><li>Tweepersoonsbed of 2 eenpersoonsbedden</li><li>Maximaal 2 personen</li><li>Alles wat u nodig heeft</li></ul>
+          <div class="voet">De vertrouwde keuze voor een weekend Leiden.</div>
+        </div>
+      </article>
+      <article class="kamer">
+        <div class="foto"><img src="https://dedoelen.com/wp-content/uploads/2024/04/kamers.jpg" alt="Standaard eenpersoonskamer van Hotel de Doelen"></div>
+        <div class="inhoud">
+          <h3>Standaard 1-persoons</h3>
+          <ul><li>Eenpersoonsbed</li><li>Maximaal 1 persoon</li><li>Compact en compleet</li></ul>
+          <div class="voet">Ideaal voor solo-reizigers en zakelijk verblijf.</div>
+        </div>
+      </article>
+    </div>
+    <p class="kamers-noot">Alle kamers zijn rookvrij. Een babybed is op aanvraag beschikbaar. Vragen over een specifieke kamer? Bel of mail ons gerust — we denken persoonlijk met u mee.</p>
+  </div>
+</section>
+
+<!-- FACILITEITEN -->
+<section id="faciliteiten">
+  <div class="wrap">
+    <div class="kop">
+      <div class="oog">Faciliteiten</div>
+      <h2>Klein hotel, alles geregeld.</h2>
+      <p>Geen overbodige luxe, wel alles wat een verblijf in de stad makkelijk maakt — van ontbijt in de historische ontbijtzaal tot bagageopslag op uw vertrekdag.</p>
+    </div>
+    <div class="twee" style="align-items:start">
+      <div class="boog breed"><img src="https://dedoelen.com/wp-content/uploads/2024/04/contact.jpg" alt="Hotel de Doelen in Leiden"></div>
+      <div class="fac-grid" style="grid-template-columns:1fr 1fr">
+        <div class="fac"><div class="icoon">☕</div><h3>Ontbijtservice</h3><p>Begin de dag rustig in de ontbijtzaal, onder het bloemstuk van rond 1700.</p></div>
+        <div class="fac"><div class="icoon">📶</div><h3>Gratis wifi</h3><p>Gratis wifi in het hele hotel, ook op uw kamer.</p></div>
+        <div class="fac"><div class="icoon">🌿</div><h3>Binnenplaats</h3><p>Een stille binnenplaats midden in de stad om even bij te komen.</p></div>
+        <div class="fac"><div class="icoon">🧳</div><h3>Bagageopslag</h3><p>Laat uw bagage achter en geniet nog van Leiden na het uitchecken.</p></div>
+        <div class="fac"><div class="icoon">📚</div><h3>Boekenhoek</h3><p>Folders, kaarten en een boekenhoek voor tips over de stad.</p></div>
+        <div class="fac"><div class="icoon">🖨️</div><h3>Print &amp; kopie</h3><p>Print- en kopieermogelijkheden, handig voor werk en studie.</p></div>
+      </div>
+    </div>
+    <p style="margin-top:26px;color:var(--zacht);font-size:.95rem">Verder aanwezig: rookvrije kamers, schoenpoetsen, parkeermogelijkheid in de buurt, en bij de receptie haardrogers, toiletspullen, paraplu's en stekkers.</p>
+  </div>
+</section>
+
+<!-- GASTEN / REVIEWS -->
+<section class="reviews" id="gasten">
+  <div class="wrap">
+    <div class="kop">
+      <div class="oog">Wat gasten zeggen</div>
+      <h2>Geprezen om de ligging, de sfeer en de mensen.</h2>
+      <p>Gasten noemen steeds dezelfde dingen: de locatie aan de gracht, het vriendelijke personeel en het karakter van het oude huis.</p>
+    </div>
+    <div class="score-rij">
+      <div class="score"><b>3,7 / 5</b><span>Tripadvisor · 152 beoordelingen</span></div>
+      <div class="score"><b>7,6 / 10</b><span>trivago Rating Index · 1.817 beoordelingen</span></div>
+      <div class="score"><b>1638</b><span>Historisch pand, familiehotel sinds 1978</span></div>
+    </div>
+    <div class="review-grid">
+      <div class="citaten">
+        <blockquote class="citaat">
+          <p>“Fijne locatie, gezellig ontbijt, plezierige kamer met douche en toilet, schoon, goede service. Kortom: schot in de roos.”</p>
+          <footer>Gastbeoordeling via Tripadvisor</footer>
+        </blockquote>
+        <blockquote class="citaat">
+          <p>“Het personeel is super vriendelijk. Het ontbijt is goed, compleet en lekker.”</p>
+          <footer>Gastbeoordeling via Tripadvisor</footer>
+        </blockquote>
+        <blockquote class="citaat">
+          <p>“Een heerlijk verblijf in een vriendelijk, comfortabel hotel met een warme sfeer — prachtig gelegen en alles aanwezig wat we nodig hadden.”</p>
+          <footer>Gastbeoordeling via Tripadvisor (augustus 2023)</footer>
+        </blockquote>
+      </div>
+      <div class="boog breed"><img src="https://dedoelen.com/wp-content/uploads/2013/07/suite-2.jpg" alt="Suite-interieur van Hotel de Doelen"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIE -->
+<section id="locatie">
+  <div class="wrap twee">
+    <div class="tekst">
+      <div class="oog" style="color:var(--messing)">Locatie</div>
+      <h2>De stad begint voor de deur.</h2>
+      <p>Hotel de Doelen ligt direct in het centrum van Leiden, aan het Rapenburg — vlak bij de musea, het Academiegebouw en de faculteiten van de Universiteit Leiden.</p>
+      <ul class="loc-lijst">
+        <li><span class="punt">📍</span><div><b>Rapenburg 2, 2311 EV Leiden</b><span>Aan een van de mooiste grachten van Nederland.</span></div></li>
+        <li><span class="punt">🚶</span><div><b>Alles op loopafstand</b><span>Winkelstraat, musea en restaurants om de hoek.</span></div></li>
+        <li><span class="punt">🚆</span><div><b>±10 minuten naar het station</b><span>Leiden Centraal is een korte wandeling verwijderd.</span></div></li>
+        <li><span class="punt">🅿️</span><div><b>Parkeren in de buurt</b><span>Er zijn parkeermogelijkheden in de omgeving van het hotel.</span></div></li>
+      </ul>
+    </div>
+    <div class="boog"><img src="https://dedoelen.com/wp-content/uploads/2015/03/afbeelding-026-1.jpg" alt="Hotel de Doelen, impressie"></div>
+  </div>
+</section>
+
+<!-- RESERVEREN -->
+<section class="reserveer" id="reserveren">
+  <div class="wrap twee" style="align-items:start">
+    <div>
+      <div class="oog">Reserveren</div>
+      <h2>Wanneer komt u naar het Rapenburg?</h2>
+      <p style="color:#c9bfa4;max-width:48ch">Vul uw wensen in en wij reageren persoonlijk over de beschikbaarheid. Liever direct contact? Bel of mail ons — u spreekt altijd iemand van het hotel zelf.</p>
+      <div class="boog breed" style="margin-top:30px"><img src="https://dedoelen.com/wp-content/uploads/2013/07/luxe-kamer-2-1.jpg" alt="Luxe kamer van Hotel de Doelen"></div>
+      <div class="contact-regels">
+        <div>📍 Rapenburg 2, 2311 EV Leiden</div>
+        <div>📞 <a href="tel:+31715120527">+31 71 512 0527</a></div>
+        <div>✉️ <a href="mailto:hotel@dedoelen.com">hotel@dedoelen.com</a></div>
+      </div>
+    </div>
+    <div class="form-kaart">
+      <form id="reserveerForm">
+        <h3>Beschikbaarheid aanvragen</h3>
+        <p>Demo-formulier — uw aanvraag wordt in deze conceptversie niet verzonden.</p>
+        <div class="veld"><label for="naam">Uw naam</label><input id="naam" name="naam" type="text" required placeholder="Bijv. J. Jansen"></div>
+        <div class="rij2">
+          <div class="veld"><label for="email">E-mailadres</label><input id="email" name="email" type="email" required placeholder="u@voorbeeld.nl"></div>
+          <div class="veld"><label for="telefoon">Telefoon (optioneel)</label><input id="telefoon" name="telefoon" type="tel" placeholder="+31 ..."></div>
+        </div>
+        <div class="rij2">
+          <div class="veld"><label for="aankomst">Aankomst</label><input id="aankomst" name="aankomst" type="date" required></div>
+          <div class="veld"><label for="vertrek">Vertrek</label><input id="vertrek" name="vertrek" type="date" required></div>
+        </div>
+        <div class="rij2">
+          <div class="veld"><label for="kamer">Kamertype</label>
+            <select id="kamer" name="kamer">
+              <option>Suite (2 personen)</option>
+              <option>Luxe (2 personen)</option>
+              <option>Standaard 2-persoons</option>
+              <option>Standaard 1-persoons</option>
+              <option>Geen voorkeur — adviseer mij</option>
+            </select>
+          </div>
+          <div class="veld"><label for="gasten">Aantal gasten</label>
+            <select id="gasten" name="gasten"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select>
+          </div>
+        </div>
+        <div class="veld"><label for="bericht">Bericht (optioneel)</label><textarea id="bericht" name="bericht" rows="3" placeholder="Bijv. graag een rustige kamer, of ontbijt erbij."></textarea></div>
+        <button class="knop" type="submit">Verstuur aanvraag</button>
+      </form>
+      <div class="bedankt" id="bedankt">
+        <div class="vink">✓</div>
+        <h3>Bedankt voor uw aanvraag!</h3>
+        <p>Dit is een demo, dus er is niets verzonden. In de echte website ontvangt Hotel de Doelen uw aanvraag direct en reageren zij persoonlijk over de beschikbaarheid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="logo">Hotel de Doelen<small>Leiden · Rapenburg</small></div>
+    <div>Rapenburg 2 · 2311 EV Leiden · +31 71 512 0527 · hotel@dedoelen.com</div>
+    <div>Concept / demo — foto's en gegevens van dedoelen.com</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('reserveerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('bedankt').style.display = 'block';
+});
+</script>
+</body>
+</html>
