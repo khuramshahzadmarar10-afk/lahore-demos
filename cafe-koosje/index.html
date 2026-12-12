@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Koosje Amsterdam — De huiskamer van de Plantagebuurt</title>
+<meta name="description" content="Concept/demo: Café Koosje, bruin eetcafé tegenover Artis in de Plantagebuurt. Ontbijt, lunch, diner en borrel — 7 dagen per week vanaf 09:00.">
+<style>
+:root{--rood:#a51f24;--rood2:#7e141a;--bruin:#2b1a12;--hout:#4a2c1a;--creme:#fff6e8;--papier:#f7ead2;--groen:#315c3f;--goud:#c99a3c;--inkt:#2d2118;--zacht:#6f5b4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Verdana,Geneva,sans-serif;color:var(--inkt);background:var(--creme);line-height:1.65}
+img{display:block;max-width:100%}a{color:inherit}
+.concept{background:var(--bruin);color:#f3ddba;text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.45rem 1rem}
+.luifel{height:34px;background:repeating-linear-gradient(90deg,var(--rood) 0 54px,#fff3df 54px 108px);border-bottom:4px solid var(--rood2);position:relative}
+.luifel:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 27px -4px,transparent 24px,var(--rood) 25px);background-size:54px 14px;opacity:.95}
+header{position:sticky;top:0;z-index:20;background:rgba(255,246,232,.96);border-bottom:1px solid #e5d2ae;backdrop-filter:blur(8px)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem}
+.logo{font-family:Georgia,serif;font-size:1.65rem;font-weight:bold;color:var(--bruin);text-decoration:none;line-height:1}
+.logo span{color:var(--rood)} .logo small{display:block;font-family:Verdana,sans-serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--zacht);margin-top:.25rem}
+.links{display:flex;gap:1.2rem;font-size:.88rem}.links a{text-decoration:none}.links a:hover{color:var(--rood)}
+.knop{display:inline-block;background:var(--rood);color:#fff!important;text-decoration:none;font-weight:bold;padding:.85rem 1.35rem;border-radius:999px;border:0;cursor:pointer;font:inherit;box-shadow:0 8px 20px rgba(126,20,26,.25)}
+.knop:hover{background:var(--rood2)} .knop.licht{background:#fff;color:var(--rood2)!important}
+.hero{max-width:1180px;margin:auto;padding:3.2rem 1.2rem 2.6rem;display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+.eyebrow{color:var(--groen);font-weight:bold;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:var(--bruin);line-height:1.08}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);margin:.5rem 0 1rem}h1 em{color:var(--rood)}
+h2{font-size:clamp(2rem,4vw,3.1rem);margin:.4rem 0 1rem}h3{font-size:1.35rem;margin:0 0 .5rem}
+.lead{font-size:1.12rem;color:#4c3a2c;max-width:38rem}
+.hero-foto{position:relative}.hero-foto img{width:100%;height:560px;object-fit:cover;border-radius:180px 180px 22px 22px;border:8px solid #fff;box-shadow:0 24px 55px rgba(43,26,18,.28)}
+.badge{position:absolute;left:-18px;bottom:28px;background:var(--bruin);color:#fff;padding:1rem 1.2rem;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-width:250px}
+.badge b{font-family:Georgia,serif;font-size:1.7rem;color:#ffd98a}.badge span{display:block;font-size:.82rem;line-height:1.45}
+.acties{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}.acties .knop.tweede{background:transparent;color:var(--bruin)!important;border:2px solid var(--bruin);box-shadow:none}
+.feiten{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.4rem}
+.feit{background:#fff;border:1px solid #ead9b8;border-radius:14px;padding:.9rem}.feit b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--rood)}.feit span{font-size:.8rem;color:var(--zacht)}
+section{padding:4.2rem 1.2rem}.binnen{max-width:1180px;margin:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem;align-items:center}
+.split img{width:100%;height:520px;object-fit:cover;border-radius:22px;box-shadow:0 20px 45px rgba(43,26,18,.22)}
+.donker{background:var(--bruin);color:#f7ead2}.donker h2,.donker h3{color:#fff6e8}.donker .eyebrow{color:#e9bc62}
+.kaart{background:var(--papier);border-top:6px solid var(--rood);border-bottom:6px solid var(--rood)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
+.menu{background:#fffdf7;border:1px solid #e2cda3;border-radius:18px;padding:1.5rem;box-shadow:0 10px 28px rgba(74,44,26,.08)}
+.menu .tijd{color:var(--rood);font-weight:bold;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.menu ul{margin:.8rem 0 0;padding-left:1.1rem}.menu li{margin:.55rem 0}.menu li b{color:var(--bruin)}
+.notitie{margin-top:1.4rem;background:#fff;border-left:5px solid var(--goud);padding:1rem 1.2rem;border-radius:0 12px 12px 0}
+.lijst{list-style:none;padding:0;margin:1.4rem 0}.lijst li{padding:.75rem 0;border-bottom:1px solid rgba(255,246,232,.18)}.lijst b{color:#ffd98a}
+.bewijs{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.8rem;align-items:center}
+.score{background:var(--groen);color:#fff;border-radius:24px;padding:2.2rem;text-align:center}
+.score .groot{font-family:Georgia,serif;font-size:5rem;line-height:1}.sterren{color:#ffd98a;font-size:1.6rem;letter-spacing:.15em}
+.uren{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
+.uur{background:#fff;border:1px solid #ead9b8;border-radius:14px;padding:1rem}.uur b{color:var(--rood)}
+.reserveer{background:linear-gradient(rgba(43,26,18,.88),rgba(43,26,18,.92)),url('https://koosjeamsterdam.nl/wp-content/uploads/2022/08/CafeKoosje-Amsterdam-urban-cafe-bar-coffee.jpg') center/cover;color:#fff6e8}
+.reserveer h2{color:#fff}.reserveer .eyebrow{color:#e9bc62}
+.formulier{background:#fffdf7;color:var(--inkt);border-radius:22px;padding:1.8rem;box-shadow:0 24px 55px rgba(0,0,0,.3)}
+.velden{display:grid;grid-template-columns:1fr 1fr;gap:1rem}label{font-size:.85rem;font-weight:bold;color:var(--bruin)}
+input,select,textarea{width:100%;margin-top:.35rem;padding:.8rem;border:1px solid #d8c49c;border-radius:10px;font:inherit;background:#fff}
+.vol{grid-column:1/-1}.formulier .knop{width:100%;margin-top:1rem}
+#dank{display:none;background:#e8f3e9;border:1px solid #9fc7a5;color:#24512f;padding:1rem;border-radius:12px;margin-top:1rem}
+footer{background:#1d110b;color:#e8d5b5;padding:2.6rem 1.2rem}.voet{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff;font-family:Georgia,serif;font-size:1.3rem}
+@media(max-width:860px){.links{display:none}.hero,.split,.bewijs{grid-template-columns:1fr}.hero{padding-top:2rem}.hero-foto img{height:430px}.badge{left:12px}.menu-grid{grid-template-columns:1fr}.split img{height:400px}.feiten{grid-template-columns:1fr 1fr 1fr}.velden,.uren{grid-template-columns:1fr}section{padding:3rem 1.1rem}}
+@media(max-width:520px){.feiten{grid-template-columns:1fr}.hero-foto img{height:360px;border-radius:110px 110px 18px 18px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept / demo — nieuwe website in ontwikkeling</div>
+<div class="luifel" aria-hidden="true"></div>
+<header><div class="nav">
+<a class="logo" href="#">Café <span>Koosje</span><small>Amsterdam · Plantagebuurt</small></a>
+<nav class="links"><a href="#verhaal">Ons café</a><a href="#kaart">Kaart</a><a href="#borrel">Borrel &amp; groepen</a><a href="#locatie">Locatie</a></nav>
+<a class="knop" href="#reserveren">Reserveer online</a>
+</div></header>
+
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow">Tegenover Artis · Plantage Middenlaan 37</div>
+<h1>Dat café met die <em>rode luifels</em>? Ja, dat café!</h1>
+<p class="lead">Op de hoek bij Artis, midden in de groene Plantagebuurt, is Café Koosje al sinds 2001 de huiskamer van de buurt. Schuif aan op het zonnige terras of warm binnen — voor ontbijt, lunch, diner en een borrel tot laat in de avond.</p>
+<div class="acties"><a class="knop" href="#reserveren">Reserveer uw tafel</a><a class="knop tweede" href="#kaart">Bekijk de kaart</a></div>
+<div class="feiten">
+<div class="feit"><b>4,1 / 5</b><span>op Tripadvisor</span></div>
+<div class="feit"><b>423</b><span>beoordelingen van gasten</span></div>
+<div class="feit"><b>7 dagen</b><span>open vanaf 09:00</span></div>
+</div>
+</div>
+<div class="hero-foto">
+<img src="https://koosjeamsterdam.nl/wp-content/uploads/2022/08/CafeKoosje-Amsterdam-urban-cafe-bar-coffee.jpg" alt="Café Koosje Amsterdam">
+<div class="badge"><b>Sinds 2001</b><span>Een bruin eetcafé op een toplocatie: tegenover Artis, vlak bij de Hortus Botanicus.</span></div>
+</div>
+</div>
+
+<section id="verhaal"><div class="binnen split">
+<img src="https://koosjeamsterdam.nl/wp-content/uploads/2022/08/CafeKoosje-Amsterdam-Dutch-bar-cafe-1-uai-975x1300.jpg" alt="Binnen bij Café Koosje, bruin café in Amsterdam">
+<div>
+<div class="eyebrow">De huiskamer van de Plantagebuurt</div>
+<h2>Laagdrempelig, knus — en af en toe een gezellige chaos</h2>
+<p>Koosje ligt aan een kruising midden in de Plantagebuurt, een levendig stukje Amsterdam dat gonst van activiteit en cultuur. Ons bruine eetcafé trekt een brede mix: jong en oud, studenten en toeristen, zakenlui en cultuurliefhebbers.</p>
+<p>Voor veel gasten is Koosje hun huiskamer. Kom voor een pittige espresso in de ochtend, een lange lunch op het terras, of blijf hangen tot de avond valt. Wij werken zoveel mogelijk met verse, biologische en duurzame producten.</p>
+<p><strong>English menu available</strong> — ask our team, we are happy to help.</p>
+<a class="knop" href="#reserveren">Kom gezellig langs</a>
+</div>
+</div></section>
+
+<section class="kaart" id="kaart"><div class="binnen">
+<div class="eyebrow">Eten bij Koosje</div>
+<h2>Van ontbijt om 09:00 tot diner om 22:00</h2>
+<p class="lead">Uitslapen mag: ontbijt en lunch lopen door tot 16:30 — ook op zondagmorgen. Na een dagje Artis met de kinderen staat vanaf 17:00 de avondkaart klaar.</p>
+<div class="menu-grid">
+<article class="menu"><div class="tijd">09:00 – 16:30</div><h3>Ontbijt</h3><ul>
+<li><b>Gezond ontbijt</b> — yoghurt, huisgemaakte granola, seizoensfruit en honing, met verse jus en koffie of thee</li>
+<li><b>Koosje ontbijt</b> — roerei van scharreleitjes met tomaat op wit of bruin brood</li>
+<li><b>Frans ontbijt</b> — croissant met boter, jam en Nutella</li>
+<li><b>Hollandsch ontbijt</b> en <b>tosti-ontbijt</b></li>
+<li>Croissant naturel, tosti's en zachte kadetjes met hagelslag, ossenworst, leverworst of kroket</li>
+<li>Omelet, roerei of uitsmijter van scharreleitjes</li>
+</ul></article>
+<article class="menu"><div class="tijd">09:00 – 16:30</div><h3>Lunch</h3><ul>
+<li><b>Broodje Koosje</b> — warme brie, prei, tomaat en verse basilicum</li>
+<li><b>Broodje Stevens</b> — gerookte kip, spek, avocado en mayonaise</li>
+<li>Old Amsterdam, pompoenhummus met gegrilde groenten, of tonijnsalade</li>
+<li><b>Koosje's 12-uurtje</b> — boterhammen met kaas, kroket en soep</li>
+<li>Twee rundvlees- of kaaskroketten met brood, pannenkoeken en friet met mayonaise</li>
+<li>Salade Stevens, pompoensalade met geitenkaas, soep &amp; quiche</li>
+</ul></article>
+<article class="menu"><div class="tijd">17:00 – 22:00</div><h3>Diner</h3><ul>
+<li>Mandje brood met aioli en kruidenboter, flatbread met hummus en baba ganoush</li>
+<li>Tomaten-basilicumsoep en pompoen-zoete aardappelsoep met kokos</li>
+<li><b>Kipsaté</b>, <b>biologische runderburger</b> met Old Amsterdam en frietjes</li>
+<li>Hereford biefstuk, zalm en papillotte, pasta gamba en Indonesische gado gado</li>
+<li>Ravioli met paddenstoelen en walnoten, veggie chili</li>
+<li>Warm appelgebak met ijs en slagroom, worteltaart of cheesecake</li>
+</ul></article>
+</div>
+<div class="notitie"><strong>Allergieën of speciale wensen?</strong> Vraag het onze bediening — wij denken graag met u mee. Vegetarische opties staan volop op de kaart.</div>
+</div></section>
+
+<section class="donker" id="borrel"><div class="binnen split">
+<div>
+<div class="eyebrow">Drinken · borrel · groepen</div>
+<h2>Van gemberthee tot kopstootje, tot laat in de avond</h2>
+<p>Onze kaart biedt veel keuze voor elke smaak en elk tijdstip: een pittige espresso, verse gemberthee, vlierbessensap, frisdranken, bieren met karakter, fruitige wijntjes, bubbels, gedestilleerd en spannende cocktails. Iets zoets of hartigs erbij? Komt eraan!</p>
+<ul class="lijst">
+<li><b>Groepen groot en klein</b> — graag ontvangen voor een goed verzorgd avondje borrelen</li>
+<li><b>Feestjes, diners en reünies</b> — bij Koosje is van alles mogelijk</li>
+<li><b>Wees er snel bij</b> — op de gebruikelijke borrelavonden is Koosje een erg gewilde locatie</li>
+</ul>
+<a class="knop licht" href="#reserveren">Plan uw borrel of diner</a>
+</div>
+<img src="https://koosjeamsterdam.nl/wp-content/uploads/2022/12/CafeKoosje-Amsterdam-kopstootjes-genever-mixes.jpg" alt="Kopstootjes en genever bij Café Koosje">
+</div></section>
+
+<section id="locatie"><div class="binnen bewijs">
+<div class="score"><div class="sterren">★★★★☆</div><div class="groot">4,1<span style="font-size:2rem">/5</span></div><p><strong>423 beoordelingen</strong> op Tripadvisor<br>van gasten uit de buurt én van ver daarbuiten.</p></div>
+<div>
+<div class="eyebrow">Locatie &amp; openingstijden</div>
+<h2>Tussen flora en fauna komen de geuren van Koosje u al tegemoet</h2>
+<p><strong>Café Koosje Amsterdam</strong><br>Plantage Middenlaan 37, 1018 DB Amsterdam<br>Tegenover Artis, niet ver van de Hortus Botanicus (opgericht in 1682), het Wertheimpark, musea en de oude Joodse buurt. Artis opende in 1838 — Koosje volgde in 2001.</p>
+<div class="uren">
+<div class="uur"><b>Ontbijt &amp; lunch</b><br>Elke dag 09:00 – 16:30</div>
+<div class="uur"><b>Diner</b><br>Elke dag 17:00 – 22:00</div>
+<div class="uur"><b>Café &amp; terras</b><br>Zo–do tot 01:00 · vr tot 03:00 · za tot 02:00</div>
+<div class="uur"><b>Bereikbaarheid</b><br>Tram 14 stopt voor de deur · metro Waterlooplein op loopafstand</div>
+</div>
+<p style="margin-top:1rem">Met de auto? Aan de Plantage Middenlaan is beperkte parkeergelegenheid; parkeergarages Markenhoven en Waterlooplein liggen op loopafstand.</p>
+</div>
+</div></section>
+
+<section class="reserveer" id="reserveren"><div class="binnen split">
+<div>
+<div class="eyebrow">Online reserveren</div>
+<h2>Reserveer in één minuut uw tafel</h2>
+<p>Geen telefoontje meer nodig: kies uw dag, tijd en aantal personen en wij bevestigen uw reservering per e-mail. Voor groepen boven de 15 personen — lunch, diner of borrel — kunt u ons mailen via <a href="mailto:info@koosjeamsterdam.nl" style="color:#ffd98a">info@koosjeamsterdam.nl</a>.</p>
+<p>Liever direct contact? Bel <a href="tel:+31203200817" style="color:#ffd98a">020 320 0817</a>.</p>
+</div>
+<form class="formulier" id="reserveerForm">
+<div class="velden">
+<label>Naam<input required name="naam" autocomplete="name" placeholder="Uw naam"></label>
+<label>E-mail<input required type="email" name="email" autocomplete="email" placeholder="u@voorbeeld.nl"></label>
+<label>Datum<input required type="date" name="datum"></label>
+<label>Tijd<select required name="tijd"><option value="">Kies een tijd</option><option>09:30</option><option>11:00</option><option>12:30</option><option>14:00</option><option>17:30</option><option>19:00</option><option>20:30</option></select></label>
+<label>Aantal personen<select required name="personen"><option value="">Kies aantal</option><option>2 personen</option><option>3 personen</option><option>4 personen</option><option>5 personen</option><option>6 personen</option><option>7–15 personen</option><option>Meer dan 15 (groep)</option></select></label>
+<label>Gelegenheid<select name="gelegenheid"><option>Ontbijt</option><option>Lunch</option><option>Diner</option><option>Borrel</option><option>Feestje / reünie</option></select></label>
+<label class="vol">Opmerkingen<textarea name="opmerkingen" rows="3" placeholder="Terras of binnen, kinderstoel, allergieën…"></textarea></label>
+</div>
+<button class="knop" type="submit">Verstuur reserveringsaanvraag</button>
+<div id="dank" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="voet">
+<div><b>Café Koosje</b><br>Plantage Middenlaan 37<br>1018 DB Amsterdam</div>
+<div>Ontbijt &amp; lunch 09:00–16:30<br>Diner 17:00–22:00<br>7 dagen per week open</div>
+<div>020 320 0817<br>info@koosjeamsterdam.nl<br>Tram 14 stopt voor de deur</div>
+</div></footer>
+
+<script>
+document.getElementById('reserveerForm').addEventListener('submit',function(e){
+e.preventDefault();
+var naam=this.naam.value.trim();
+var dank=document.getElementById('dank');
+dank.textContent='Bedankt'+(naam?', '+naam:'')+'! Uw reserveringsaanvraag is ontvangen. Wij bevestigen uw tafel zo snel mogelijk per e-mail. Tot ziens bij Koosje!';
+dank.style.display='block';
+this.reset();
+dank.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
